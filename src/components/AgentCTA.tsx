@@ -23,7 +23,7 @@ export default function AgentCTA() {
           </Link>
         </div>
 
-        {/* Right Side: Benefits List */}
+        {/* Right Side: Benefits List - Filler sry*/}
         <div className={styles.rightColumn}>
           
           <div className={styles.benefitItem}>
