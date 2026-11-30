@@ -184,8 +184,8 @@
 }
 
 .ctaButton {
-  background-color: #1a1a1a;
-  color: #ffffff;
+  background-color: var(--cta-btn-accent);
+  color: var(--cta-text-accent);
   padding: 0.6rem 1.5rem;
   border-radius: 6px;
   font-weight: 600;

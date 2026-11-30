@@ -26,8 +26,12 @@
   --text-footer: #ffffff;
   --accent-active:black;
   --navbar-hover:#f8fafc;
+  --cta-btn-accent:#1a1a1a;
+  --cta-text-accent:#ffffff;
 }
 [data-theme="dark"] {
+  --cta-text-accent:black;
+  --cta-btn-accent:#ffffeef6;
   --bg-page: #0b0f19;
   --bg-card: #111827;
   --navbar-hover:#0705035a;
@@ -38,7 +42,7 @@
   --text-muted: #9ca3af;
   --border-color: #1f2937;
   --border-strong: #374151;
-  --accent: #ffffeed2;
+  --accent: #ffffeef6;
   --accent-soft: rgba(99, 102, 241, 0.16);
   --text-active-tab:white;
   --text-footer: #ffffff

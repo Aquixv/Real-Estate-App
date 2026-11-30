@@ -119,7 +119,7 @@ export default function Navbar() {
             <Link href="/register" className={styles.ctaButton} onClick={closeMenu}>
               Register
             </Link>
-            <Link href="/login" className={styles.ghostButton} onClick={closeMenu}>
+            <Link href="/sign-in" className={styles.ghostButton} onClick={closeMenu}>
               Sign in
             </Link>
           </div>
@@ -169,7 +169,7 @@ export default function Navbar() {
             </div>
 
             <div className={styles.desktopAuthOnly}>
-              <Link href="/login" className={styles.ghostButton} onClick={closeMenu}>
+              <Link href="/sign-in" className={styles.ghostButton} onClick={closeMenu}>
                 Sign in
               </Link>
               <Link href="/register" className={styles.ctaButton} onClick={closeMenu}>
