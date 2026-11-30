@@ -100,8 +100,8 @@
 }
 
 .searchButton {
-  background-color: #ffffeef6;
-  color: black;
+  background-color: var(--cta-btn-accent);
+  color: var(--cta-text-accent);
   border: none;
   padding: 0.8rem 2.5rem;
   border-radius: 8px;
@@ -112,7 +112,7 @@
 }
 
 .searchButton:hover {
-  background-color: var(--accent);
+  background-color: var(--cta-btn-accent);
 }
 
 /* Mobile Responsiveness */

@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { useSession, signOut } from '@/lib/auth-client';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from './navbar.module.css';
-// Ideally move these 4 SVGs to ./NavIcons.tsx
 import { ChevronDown, XIcon, SunIcon, MoonIcon } from './NavIcons';
-import Logo from '/next/Logo.png'
+
 const PROPERTY_TYPES = [
   { label: 'Houses', param: 'House' },
   { label: 'Flats / Apartments', param: 'Flat+%2F+Apartment' },
@@ -50,24 +51,139 @@ const NAV_DROPDOWNS = [
   },
 ];
 
-const BrandLogo = () => (
-  <span className={styles.logoPlaceholder}>
-    <img
-      className={styles.logo}
-      src="/images/Logo.png"
-      alt="Logo"
-    />
-  </span>
-);
+type DropdownConfig = (typeof NAV_DROPDOWNS)[number];
+
+function BrandLogo() {
+  return (
+    <span className={styles.logoPlaceholder}>
+      <img className={styles.logo} src="/images/Logo.png" alt="Logo" />
+    </span>
+  );
+}
+
+interface AuthControlsProps {
+  userName?: string | null;
+  isPending: boolean;
+  isMobile?: boolean;
+  onSignOut: () => void;
+  onNavigate: () => void;
+}
+
+function AuthControls({
+  userName,
+  isPending,
+  isMobile = false,
+  onSignOut,
+  onNavigate,
+}: AuthControlsProps) {
+  if (isPending) return null;
+
+  if (userName) {
+    if (isMobile) {
+      return (
+        <>
+          <span style={{ fontSize: '0.95rem', fontWeight: 600, textAlign: 'center' }}>
+            {userName}
+          </span>
+          <button onClick={onSignOut} className={styles.ctaButton} type="button">
+            Sign out
+          </button>
+        </>
+      );
+    }
+
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <span style={{ fontSize: '0.9rem', fontWeight: 600, whiteSpace: 'nowrap' }}>
+          {userName}
+        </span>
+        <button onClick={onSignOut} className={styles.ctaButton} type="button">
+          Sign out
+        </button>
+      </div>
+    );
+  }
+
+  const signInLink = (
+    <Link href="/sign-in" className={styles.ghostButton} onClick={onNavigate}>
+      Sign in
+    </Link>
+  );
+
+  const registerLink = (
+    <Link href="/register" className={styles.ctaButton} onClick={onNavigate}>
+      Register
+    </Link>
+  );
+
+  return isMobile ? (
+    <>
+      {registerLink}
+      {signInLink}
+    </>
+  ) : (
+    <>
+      {signInLink}
+      {registerLink}
+    </>
+  );
+}
+
+interface NavDropdownProps {
+  dropdown: DropdownConfig;
+  isOpen: boolean;
+  onToggle: () => void;
+  onNavigate: () => void;
+}
+
+function NavDropdown({ dropdown, isOpen, onToggle, onNavigate }: NavDropdownProps) {
+  return (
+    <div className={styles.dropdown}>
+      <div className={styles.link} onClick={onToggle}>
+        {dropdown.label} <ChevronDown isOpen={isOpen} />
+      </div>
+      <div className={`${styles.dropdownContent} ${isOpen ? styles.mobileOpen : ''}`}>
+        {dropdown.items.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={styles.dropdownItem}
+            onClick={onNavigate}
+          >
+            {item.label}
+          </Link>
+        ))}
+        {dropdown.viewAll && (
+          <>
+            <div className={styles.divider} />
+            <Link
+              href={dropdown.viewAll.href}
+              className={styles.viewAllItem}
+              onClick={onNavigate}
+            >
+              {dropdown.viewAll.label}
+            </Link>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function Navbar() {
+  const { data: session, isPending } = useSession();
+  const router = useRouter();
+
   const [isOpen, setIsOpen] = useState(false);
   const [activeMobileDropdown, setActiveMobileDropdown] = useState<string | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
-    const current = document.documentElement.getAttribute('data-theme') as 'light' | 'dark' | null;
-    if (current) setTheme(current);
+    const saved = localStorage.getItem('theme') as 'light' | 'dark' | null;
+    if (saved) {
+      setTheme(saved);
+      document.documentElement.setAttribute('data-theme', saved);
+    }
   }, []);
 
   const toggleTheme = () => {
@@ -86,6 +202,12 @@ export default function Navbar() {
     setActiveMobileDropdown((prev) => (prev === id ? null : id));
   };
 
+  const handleSignOut = async () => {
+    await signOut();
+    closeMenu();
+    router.refresh();
+  };
+
   return (
     <header className={styles.header}>
       <nav className={styles.nav}>
@@ -94,6 +216,7 @@ export default function Navbar() {
         </Link>
 
         <button
+          type="button"
           className={styles.mobileToggle}
           onClick={() => setIsOpen(true)}
           aria-label="Open menu"
@@ -110,71 +233,57 @@ export default function Navbar() {
         <div className={`${styles.menuContainer} ${isOpen ? styles.sidebarOpen : ''}`}>
           <div className={styles.sidebarHeader}>
             <BrandLogo />
-            <button className={styles.closeButton} onClick={closeMenu} aria-label="Close menu">
+            <button
+              type="button"
+              className={styles.closeButton}
+              onClick={closeMenu}
+              aria-label="Close menu"
+            >
               <XIcon />
             </button>
           </div>
 
           <div className={styles.mobileAuthWrapper}>
-            <Link href="/register" className={styles.ctaButton} onClick={closeMenu}>
-              Register
-            </Link>
-            <Link href="/sign-in" className={styles.ghostButton} onClick={closeMenu}>
-              Sign in
-            </Link>
+            <AuthControls
+              userName={session?.user?.name}
+              isPending={isPending}
+              isMobile
+              onSignOut={handleSignOut}
+              onNavigate={closeMenu}
+            />
           </div>
 
           <div className={styles.navLinks}>
-            {NAV_DROPDOWNS.map((dropdown) => {
-              const isDropdownOpen = activeMobileDropdown === dropdown.id;
-              return (
-                <div key={dropdown.id} className={styles.dropdown}>
-                  <div className={styles.link} onClick={() => toggleMobileDropdown(dropdown.id)}>
-                    {dropdown.label} <ChevronDown isOpen={isDropdownOpen} />
-                  </div>
-                  <div className={`${styles.dropdownContent} ${isDropdownOpen ? styles.mobileOpen : ''}`}>
-                    {dropdown.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={styles.dropdownItem}
-                        onClick={closeMenu}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                    {dropdown.viewAll && (
-                      <>
-                        <div className={styles.divider} />
-                        <Link
-                          href={dropdown.viewAll.href}
-                          className={styles.viewAllItem}
-                          onClick={closeMenu}
-                        >
-                          {dropdown.viewAll.label}
-                        </Link>
-                      </>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+            {NAV_DROPDOWNS.map((dropdown) => (
+              <NavDropdown
+                key={dropdown.id}
+                dropdown={dropdown}
+                isOpen={activeMobileDropdown === dropdown.id}
+                onToggle={() => toggleMobileDropdown(dropdown.id)}
+                onNavigate={closeMenu}
+              />
+            ))}
           </div>
 
           <div className={styles.ctaWrapper}>
             <div className={styles.themeToggleWrapper}>
-              <button onClick={toggleTheme} className={styles.themeToggle} aria-label="Toggle Dark Mode">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className={styles.themeToggle}
+                aria-label="Toggle Dark Mode"
+              >
                 {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
               </button>
             </div>
 
             <div className={styles.desktopAuthOnly}>
-              <Link href="/sign-in" className={styles.ghostButton} onClick={closeMenu}>
-                Sign in
-              </Link>
-              <Link href="/register" className={styles.ctaButton} onClick={closeMenu}>
-                Register
-              </Link>
+              <AuthControls
+                userName={session?.user?.name}
+                isPending={isPending}
+                onSignOut={handleSignOut}
+                onNavigate={closeMenu}
+              />
             </div>
           </div>
         </div>

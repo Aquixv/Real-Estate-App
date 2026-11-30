@@ -188,11 +188,14 @@
   color: var(--cta-text-accent);
   padding: 0.6rem 1.5rem;
   border-radius: 6px;
+  border: none;
+  cursor: pointer;
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
   transition: background-color 0.2s ease;
   text-align: center;
+  white-space: nowrap;
 }
 
 .ctaButton:hover {
