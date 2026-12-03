@@ -15,7 +15,7 @@ export default async function BecomeAgentPage() {
   }
 
   const isAgent = session.user.role === "AGENT" || session.user.role === "ADMIN";
-
+  //filler
   if (isAgent) {
     return (
       <main className={styles.pageWrapper}>
