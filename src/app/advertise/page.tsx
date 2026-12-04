@@ -13,7 +13,7 @@ export default function AdvertisePage() {
           Whether you are an independent agent, landlord, or property developer, WeHouse connects you directly with buyers and renters across Nigeria—no middleman fees, no clutter.
         </p>
         <div className={styles.heroActions}>
-          <Link href="/contact" className={styles.primaryBtn}>
+          <Link href="/become-agent" className={styles.primaryBtn}>
             Get Started
           </Link>
           <Link href="/advertise/types" className={styles.secondaryBtn}>
