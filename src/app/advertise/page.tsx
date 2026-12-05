@@ -22,7 +22,7 @@ export default function AdvertisePage() {
         </div>
       </header>
 
-      {/* Benefits Grid */}
+      
       <section className={styles.section}>
         <div className={styles.gridThree}>
           <div className={styles.card}>
