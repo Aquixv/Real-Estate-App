@@ -1,12 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { toggleSaveProperty } from "@/app/actions/saved";
 import styles from "./propertyDetail.module.css";
 
-export default function PropertyActions() {
-  const [saved, setSaved] = useState(false);
+interface PropertyActionsProps {
+  propertyId: string;
+  initialSaved: boolean;
+}
+
+export default function PropertyActions({
+  propertyId,
+  initialSaved,
+}: PropertyActionsProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const [saved, setSaved] = useState(initialSaved);
   const [copied, setCopied] = useState(false);
   const [reported, setReported] = useState(false);
+
+  const handleSave = () => {
+    startTransition(async () => {
+      const result = await toggleSaveProperty(propertyId);
+      if (result.requiresAuth) {
+        router.push("/sign-in");
+        return;
+      }
+      setSaved(result.saved);
+    });
+  };
 
   const handleShare = async () => {
     try {
@@ -14,23 +37,30 @@ export default function PropertyActions() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
+      // Fallback if clipboard is blocked
     }
   };
 
   const handleReport = () => {
-    if (!reported) {
-      setReported(true);
-    }
+    if (!reported) setReported(true);
   };
 
   return (
     <div className={styles.actionPillGroup}>
       <button
         type="button"
-        onClick={() => setSaved(!saved)}
+        onClick={handleSave}
+        disabled={isPending}
         className={`${styles.actionPill} ${saved ? styles.actionPillSaved : ""}`}
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill={saved ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
         </svg>
         <span>{saved ? "Saved" : "Save"}</span>

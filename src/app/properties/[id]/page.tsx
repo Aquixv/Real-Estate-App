@@ -6,6 +6,8 @@ import { prisma } from "@/lib/prisma";
 import styles from "./propertyDetail.module.css";
 import PropertyActions from "./PropertyActions";
 import { FaHouse } from "react-icons/fa6";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 
 const LocationIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -44,11 +46,21 @@ export default async function PropertyDetailPage({ params }: PropertyDetailProps
   const { id } = await params;
 
   const property = await prisma.property.findUnique({ where: { id } });
-
   if (!property) {
     notFound();
   }
+const session = await auth.api.getSession({ headers: await headers() });
 
+const existingSave = session?.user
+  ? await prisma.savedProperty.findUnique({
+      where: {
+        userId_propertyId: {
+          userId: session.user.id,
+          propertyId: property.id,
+        },
+      },
+    })
+  : null;
   const formatPrice = (price: number) => `₦${price.toLocaleString()}`;
   const whatsappUrl = `https://wa.me/${property.agentPhone}?text=${encodeURIComponent(
     `Hi ${property.agentName}, I'm interested in your listing: ${property.title} (${formatPrice(property.price)}). Is it still available?`
@@ -85,7 +97,7 @@ const isLand = property.type === "Land";
           >
             <LocationIcon /> {property.location}
           </p>
-          <PropertyActions/>
+          <PropertyActions propertyId={property.id} initialSaved={Boolean(existingSave)} />
         </div>
        
         <div className={styles.headerRight}>
