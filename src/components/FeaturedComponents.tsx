@@ -2,6 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import styles from './FeaturedComponents.module.css';
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import FavoriteButton from "@/components/FavoriteButton";
 
 // Simple SVG Icons to avoid dependency issues
 const LocationIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>;
@@ -16,7 +19,14 @@ export default async function FeaturedProperties() {
     orderBy: { createdAt: 'desc' },
     take: 6, // Pulls all 6 seeded premium listings so the carousel actually scrolls
   });
-
+  const session = await auth.api.getSession({ headers: await headers() });
+const savedRows = session?.user
+  ? await prisma.savedProperty.findMany({
+      where: { userId: session.user.id },
+      select: { propertyId: true },
+    })
+  : [];
+const savedIds = new Set(savedRows.map((row) => row.propertyId));
   if (listings.length === 0) return null;
 
   return (
@@ -51,9 +61,10 @@ export default async function FeaturedProperties() {
                   <StarIcon /> Premium
                 </div>
               )}
-              <button className={styles.favoriteBtn} aria-label="Save property" type="button">
-                <HeartIcon />
-              </button>
+              <FavoriteButton
+  propertyId={property.id}
+  initialSaved={savedIds.has(property.id)}
+/>
             </div>
 
             {/* Card Content */}

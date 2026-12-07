@@ -5,6 +5,7 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { toggleSaveProperty } from "@/app/actions/saved";
+import FavoriteButton from "@/components/FavoriteButton";
 import styles from "./dashboard.module.css";
 
 export default async function DashboardPage() {
@@ -24,7 +25,12 @@ export default async function DashboardPage() {
     include: { property: true },
     orderBy: { createdAt: "desc" },
   });
-
+  const LocationIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+  </svg>
+);
   return (
     <main className={styles.pageWrapper}>
       <header className={styles.header}>
@@ -70,14 +76,11 @@ export default async function DashboardPage() {
         ) : (
           <div className={styles.grid}>
             {savedRows.map(({ property }) => {
-              const removeSaved = async () => {
-                "use server";
-                await toggleSaveProperty(property.id);
-              };
-
+              
               return (
                 <article key={property.id} className={styles.card}>
                   <Link href={`/properties/${property.id}`} className={styles.imageWrapper}>
+                  <FavoriteButton propertyId={property.id} initialSaved={true} />
                     <Image
                       src={property.image}
                       alt={property.title}
@@ -92,17 +95,12 @@ export default async function DashboardPage() {
                     <Link href={`/properties/${property.id}`} className={styles.cardTitle}>
                       {property.title}
                     </Link>
-                    <p className={styles.location}>📍 {property.location}</p>
+                    <p className={styles.location}><LocationIcon/> {property.location}</p>
 
                     <div className={styles.cardFooter}>
                       <Link href={`/properties/${property.id}`} className={styles.viewLink}>
                         View details
                       </Link>
-                      <form action={removeSaved}>
-                        <button type="submit" className={styles.removeBtn}>
-                          Remove
-                        </button>
-                      </form>
                     </div>
                   </div>
                 </article>
