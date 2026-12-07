@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import FavoriteButton from "@/components/FavoriteButton";
 import type { Property } from "@/generated/prisma/client";
 import styles from "./properties.module.css";
 
@@ -56,9 +57,10 @@ const FilterIcon = () => (
 
 interface PropertiesClientProps {
   initialProperties: Property[];
+  initialSavedIds: string[];
 }
 
-export default function PropertiesClient({ initialProperties }: PropertiesClientProps) {
+export default function PropertiesClient({ initialProperties, initialSavedIds }: PropertiesClientProps) {
   const searchParams = useSearchParams();
 
   const [searchState, setSearchState] = useState(searchParams.get("state") || "All");
@@ -204,6 +206,7 @@ export default function PropertiesClient({ initialProperties }: PropertiesClient
                 return (
                   <article key={prop.id} className={styles.card}>
                     <Link href={`/properties/${prop.id}`} className={styles.cardImageWrapper}>
+                    <FavoriteButton propertyId={prop.id} initialSaved={initialSavedIds.includes(prop.id)}/>
                       <Image
                         src={prop.image}
                         alt={prop.title}

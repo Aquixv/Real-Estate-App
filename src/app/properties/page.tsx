@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import PropertiesClient from "./PropertyClient";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 
 export default async function PropertiesPage() {
   const properties = await prisma.property.findMany({
@@ -9,7 +11,14 @@ export default async function PropertiesPage() {
       { createdAt: "desc" },
     ],
   });
-
+const session = await auth.api.getSession({ headers: await headers() });
+const savedRows = session?.user
+  ? await prisma.savedProperty.findMany({
+      where: { userId: session.user.id },
+      select: { propertyId: true },
+    })
+  : [];
+const initialSavedIds = savedRows.map((row) => row.propertyId);
   return (
     <Suspense
       fallback={
@@ -18,7 +27,7 @@ export default async function PropertiesPage() {
         </div>
       }
     >
-      <PropertiesClient initialProperties={properties} />
+      <PropertiesClient initialProperties={properties} initialSavedIds={initialSavedIds} />
     </Suspense>
   );
 }
