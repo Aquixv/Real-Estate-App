@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useSession, signOut } from '@/lib/auth-client';
+import { signOut } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from './navbar.module.css';
@@ -13,7 +13,6 @@ const PROPERTY_TYPES = [
   { label: 'Lands', param: 'Land' },
   { label: 'Commercial Property', param: 'Commercial' },
 ];
-
 const NAV_DROPDOWNS = [
   {
     id: 'buy',
@@ -82,9 +81,11 @@ function AuthControls({
     if (isMobile) {
       return (
         <>
-          <span style={{ fontSize: '0.95rem', fontWeight: 600, textAlign: 'center' }}>
-            {userName}
-          </span>
+          <Link href="/dashboard">
+  <span style={{ fontSize: '0.95rem', fontWeight: 600, textAlign: 'center' }}>
+    {session?.user?.name || 'Dashboard'}
+  </span>
+</Link>
           <button onClick={onSignOut} className={styles.ctaButton} type="button">
             Sign out
           </button>
