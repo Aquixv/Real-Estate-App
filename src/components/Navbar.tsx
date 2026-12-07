@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { signOut } from '@/lib/auth-client';
-import { useRouter } from 'next/navigation';
+import { useSession, signOut } from '@/lib/auth-client';
+import { useRouter, redirect } from 'next/navigation';
 import Link from 'next/link';
 import styles from './navbar.module.css';
 import { ChevronDown, XIcon, SunIcon, MoonIcon } from './NavIcons';
@@ -49,7 +49,6 @@ const NAV_DROPDOWNS = [
     ],
   },
 ];
-
 type DropdownConfig = (typeof NAV_DROPDOWNS)[number];
 
 function BrandLogo() {
@@ -81,11 +80,11 @@ function AuthControls({
     if (isMobile) {
       return (
         <>
-          <Link href="/dashboard">
-  <span style={{ fontSize: '0.95rem', fontWeight: 600, textAlign: 'center' }}>
-    {session?.user?.name || 'Dashboard'}
-  </span>
-</Link>
+          <Link href="/dashboard" onClick={onNavigate}>
+            <span style={{ fontSize: '0.95rem', fontWeight: 600, textAlign: 'center' }}>
+              {userName}
+            </span>
+          </Link>
           <button onClick={onSignOut} className={styles.ctaButton} type="button">
             Sign out
           </button>
@@ -95,9 +94,12 @@ function AuthControls({
 
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-        <span style={{ fontSize: '0.9rem', fontWeight: 600, whiteSpace: 'nowrap' }}>
+        <Link
+          href="/dashboard"
+          style={{ fontSize: '0.9rem', fontWeight: 600, whiteSpace: 'nowrap', textDecoration: 'none', color: 'inherit' }}
+        >
           {userName}
-        </span>
+        </Link>
         <button onClick={onSignOut} className={styles.ctaButton} type="button">
           Sign out
         </button>
