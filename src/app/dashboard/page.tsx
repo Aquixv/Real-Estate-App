@@ -5,6 +5,7 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { toggleSaveProperty } from "@/app/actions/saved";
+import { deleteProperty } from "./actions";
 import FavoriteButton from "@/components/FavoriteButton";
 import styles from "./dashboard.module.css";
 
@@ -58,7 +59,70 @@ export default async function DashboardPage() {
           )}
         </div>
       </header>
+      {isAgent && (
+  <section className={styles.section} style={{ marginBottom: "4rem" }}>
+    <div className={styles.sectionHeader}>
+      <h2 className={styles.sectionTitle}>
+        My Listings ({myListings.length})
+      </h2>
+      <Link href="/dashboard/new" className={styles.link}>
+        Add new
+      </Link>
+    </div>
 
+    {myListings.length === 0 ? (
+      <div className={styles.emptyState}>
+        <h3>You haven&apos;t posted any properties yet</h3>
+        <p>Publish your first listing to start receiving direct WhatsApp &amp; call leads.</p>
+        <Link href="/dashboard/new" className={styles.secondaryBtn}>
+          Post a Property
+        </Link>
+      </div>
+    ) : (
+      <div className={styles.grid}>
+        {myListings.map((property) => {
+          const handleDelete = async () => {
+            "use server";
+            await deleteProperty(property.id);
+          };
+
+          return (
+            <article key={property.id} className={styles.card}>
+              <Link href={`/properties/${property.id}`} className={styles.imageWrapper}>
+                <Image
+                  src={property.image}
+                  alt={property.title}
+                  fill
+                  className={styles.image}
+                />
+                <span className={styles.categoryTag}>{property.category}</span>
+              </Link>
+
+              <div className={styles.cardBody}>
+                <p className={styles.price}>₦{property.price.toLocaleString()}</p>
+                <Link href={`/properties/${property.id}`} className={styles.cardTitle}>
+                  {property.title}
+                </Link>
+                <p className={styles.location}>📍 {property.location}</p>
+
+                <div className={styles.cardFooter}>
+                  <Link href={`/properties/${property.id}`} className={styles.viewLink}>
+                    View live
+                  </Link>
+                  <form action={handleDelete}>
+                    <button type="submit" className={styles.removeBtn}>
+                      Delete
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )}
+  </section>
+)}
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>

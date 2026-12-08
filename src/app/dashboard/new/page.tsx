@@ -31,7 +31,7 @@ export default async function NewPropertyPage() {
           </p>
         </div>
         <Link href="/dashboard" className={styles.secondaryBtn}>
-          ← Back to Dashboard
+          Back to Dashboard
         </Link>
       </header>
 
