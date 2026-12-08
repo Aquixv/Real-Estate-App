@@ -4,6 +4,7 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { becomeAgent } from "./actions";
 import styles from "../auth.module.css";
+import {prisma} from "@/lib/prisma"
 
 export default async function BecomeAgentPage() {
   const session = await auth.api.getSession({
@@ -38,7 +39,27 @@ export default async function BecomeAgentPage() {
       </main>
     );
   }
+const existingApp = await prisma.agentApplication.findUnique({
+  where: { userId: session.user.id },
+});
 
+if (existingApp?.status === "PENDING") {
+  return (
+    <main className={styles.pageWrapper}>
+      <div className={styles.card}>
+        <div className={styles.header}>
+          <h1 className={styles.title}>Application Pending</h1>
+          <p className={styles.subtitle}>
+            Your request for <strong>{existingApp.agencyName}</strong> is under review by an admin.
+          </p>
+        </div>
+        <Link href="/dashboard" className={styles.submitBtn} style={{ display: "block", textAlign: "center", textDecoration: "none" }}>
+          Back to Dashboard
+        </Link>
+      </div>
+    </main>
+  );
+}
   return (
     <main className={styles.pageWrapper}>
       <div className={styles.card}>

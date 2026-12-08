@@ -1,4 +1,4 @@
-async function getCachedYear() {
-  'use cache'
-  return new Date().getFullYear()
-}
+// async function getCachedYear() {
+//   'use cache'
+//   return new Date().getFullYear()
+// }

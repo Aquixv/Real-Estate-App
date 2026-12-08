@@ -32,6 +32,7 @@ model Property {
   updatedAt   DateTime @updatedAt
   userId      String?
   savedBy         SavedProperty[]
+  reports         Report[]        // <-- Add this
   user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
 }
 model User {
@@ -48,6 +49,8 @@ model User {
   accounts      Account[]
   savedProperties SavedProperty[]
   properties    Property[]
+  reports          Report[]
+  agentApplication AgentApplication?
 }
 
 model Session {
@@ -97,4 +100,27 @@ model SavedProperty {
   property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
 
   @@unique([userId, propertyId])
+}
+model Report {
+  id         String   @id @default(cuid())
+  reason     String
+  details    String?
+  status     String   @default("PENDING") // "PENDING" | "DISMISSED"
+  propertyId String
+  userId     String?
+  createdAt  DateTime @default(now())
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model AgentApplication {
+  id         String   @id @default(cuid())
+  agencyName String
+  phone      String
+  status     String   @default("PENDING") // "PENDING" | "APPROVED" | "REJECTED"
+  userId     String   @unique
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
