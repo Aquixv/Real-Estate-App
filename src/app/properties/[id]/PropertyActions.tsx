@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toggleSaveProperty } from "@/app/actions/saved";
 import styles from "./propertyDetail.module.css";
+import { submitReport } from "@/app/actions/report";
 
 interface PropertyActionsProps {
   propertyId: string;
@@ -19,7 +20,24 @@ export default function PropertyActions({
   const [saved, setSaved] = useState(initialSaved);
   const [copied, setCopied] = useState(false);
   const [reported, setReported] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
+const [reportReason, setReportReason] = useState("Fake or scam listing");
+const [reportDetails, setReportDetails] = useState("");
 
+const handleReportSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  startTransition(async () => {
+    const fd = new FormData();
+    fd.append("propertyId", propertyId);
+    fd.append("reason", reportReason);
+    fd.append("details", reportDetails);
+    const res = await submitReport(fd);
+    if (res.ok) {
+      setReported(true);
+      setShowReportModal(false);
+    }
+  });
+};
   const handleSave = () => {
     startTransition(async () => {
       const result = await toggleSaveProperty(propertyId);
@@ -47,6 +65,94 @@ export default function PropertyActions({
 
   return (
     <div className={styles.actionPillGroup}>
+      {showReportModal && (
+  <div
+    style={{
+      position: "fixed",
+      inset: 0,
+      background: "rgba(0,0,0,0.6)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      zIndex: 100,
+      padding: "1rem",
+    }}
+  >
+    <div
+      style={{
+        background: "var(--bg-card)",
+        border: "1px solid var(--border-color)",
+        borderRadius: "12px",
+        padding: "1.75rem",
+        width: "100%",
+        maxWidth: "440px",
+      }}
+    >
+      <h3 style={{ marginBottom: "0.75rem", color: "var(--text-primary)" }}>
+        Report Listing
+      </h3>
+      <form onSubmit={handleReportSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <select
+          value={reportReason}
+          onChange={(e) => setReportReason(e.target.value)}
+          style={{
+            padding: "0.75rem",
+            borderRadius: "8px",
+            border: "1px solid var(--border-strong)",
+            background: "var(--bg-subtle)",
+            color: "var(--text-primary)",
+          }}
+        >
+          <option value="Fake or scam listing">Fake or scam listing</option>
+          <option value="Already sold / rented">Already sold / rented</option>
+          <option value="Misleading price or photos">Misleading price or photos</option>
+          <option value="Duplicate / spam">Duplicate / spam</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <textarea
+          rows={3}
+          placeholder="Additional details (optional)..."
+          value={reportDetails}
+          onChange={(e) => setReportDetails(e.target.value)}
+          style={{
+            padding: "0.75rem",
+            borderRadius: "8px",
+            border: "1px solid var(--border-strong)",
+            background: "var(--bg-subtle)",
+            color: "var(--text-primary)",
+            fontFamily: "inherit",
+          }}
+        />
+
+        <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem" }}>
+          <button
+            type="button"
+            onClick={() => setShowReportModal(false)}
+            className={styles.actionPill}
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            disabled={isPending}
+            style={{
+              padding: "0.6rem 1.25rem",
+              borderRadius: "8px",
+              border: "none",
+              background: "#ef4444",
+              color: "#ffffff",
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
+            {isPending ? "Sending..." : "Submit Report"}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+)}
       <button
         type="button"
         onClick={handleSave}
@@ -79,7 +185,7 @@ export default function PropertyActions({
 
       <button
         type="button"
-        onClick={handleReport}
+        onClick={() => setShowReportModal(true)}
         disabled={reported}
         className={styles.actionPill}
       >
