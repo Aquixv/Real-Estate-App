@@ -48,6 +48,11 @@ export default async function DashboardPage() {
         </div>
 
         <div className={styles.headerActions}>
+          {user.role === "ADMIN" && (
+    <Link href="/admin" className={styles.secondaryBtn} style={{ marginTop: 0 }}>
+      Admin Panel
+    </Link>
+  )}
           {isAgent ? (
             <Link href="/dashboard/new" className={styles.primaryBtn}>
               Post a Property

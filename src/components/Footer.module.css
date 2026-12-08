@@ -22,7 +22,7 @@
 }
 
 .logo {
-  color: var(--bg-card);
+  color: var(--bg-logo);
   font-size: 1.5rem;
   font-weight: 700;
   text-decoration: none;

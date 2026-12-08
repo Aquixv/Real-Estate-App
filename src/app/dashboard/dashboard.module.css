@@ -259,7 +259,16 @@
   color: var(--text-secondary);
   cursor: pointer;
 }
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
 
+.headerActions .secondaryBtn {
+  margin-top: 0;
+}
 @media (max-width: 640px) {
   .formGrid {
     grid-template-columns: 1fr;
