@@ -25,6 +25,12 @@ export default async function DashboardPage() {
     include: { property: true },
     orderBy: { createdAt: "desc" },
   });
+  const myListings = isAgent
+  ? await prisma.property.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+    })
+  : [];
   const LocationIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -43,7 +49,7 @@ export default async function DashboardPage() {
         <div className={styles.headerActions}>
           {isAgent ? (
             <Link href="/dashboard/new" className={styles.primaryBtn}>
-              + Post a Property
+              Post a Property
             </Link>
           ) : (
             <Link href="/become-agent" className={styles.primaryBtn}>
@@ -59,7 +65,7 @@ export default async function DashboardPage() {
             Saved Properties ({savedRows.length})
           </h2>
           <Link href="/properties" className={styles.link}>
-            Browse more →
+            Browse more 
           </Link>
         </div>
 

@@ -1,0 +1,102 @@
+"use server";
+
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+
+export async function createProperty(formData: FormData) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session?.user) {
+    redirect("/sign-in");
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+  });
+
+  if (!user || (user.role !== "AGENT" && user.role !== "ADMIN")) {
+    redirect("/become-agent");
+  }
+
+  const type = formData.get("type") as string;
+  const isLand = type === "Land";
+
+  const title = (formData.get("title") as string)?.trim();
+  const description = (formData.get("description") as string)?.trim();
+  const price = Number(formData.get("price"));
+  const category = formData.get("category") as string;
+  const state = formData.get("state") as string;
+  const area = (formData.get("area") as string)?.trim();
+  const image =
+    (formData.get("image") as string)?.trim() ||
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=60";
+
+  if (!title || !description || !price || !area) {
+    throw new Error("Please fill in all required fields.");
+  }
+
+  await prisma.property.create({
+    data: {
+      title,
+      description,
+      price,
+      category,
+      type,
+      state,
+      location: `${area}, ${state}`,
+      beds: isLand ? 0 : Number(formData.get("beds") || 0),
+      baths: isLand ? 0 : Number(formData.get("baths") || 0),
+      toilets: isLand ? 0 : Number(formData.get("toilets") || 0),
+      parking: isLand ? 0 : Number(formData.get("parking") || 0),
+      furnishing: isLand ? "Unfurnished" : (formData.get("furnishing") as string) || "Unfurnished",
+      serviced: !isLand && formData.get("serviced") === "on",
+      powerSupply: isLand ? null : ((formData.get("powerSupply") as string) || null),
+      plotSize: isLand ? ((formData.get("plotSize") as string)?.trim() || null) : null,
+      image,
+      agentName: user.name,
+      agentPhone: user.phone || "2348000000000",
+      userId: user.id,
+    },
+  });
+
+  revalidatePath("/");
+  revalidatePath("/properties");
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
+}
+
+export async function deleteProperty(propertyId: string) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session?.user) {
+    redirect("/sign-in");
+  }
+
+  const property = await prisma.property.findUnique({
+    where: { id: propertyId },
+  });
+
+  if (!property) return;
+
+  const isOwner = property.userId === session.user.id;
+  const isAdmin = session.user.role === "ADMIN";
+
+  if (!isOwner && !isAdmin) {
+    throw new Error("Unauthorized");
+  }
+
+  await prisma.property.delete({
+    where: { id: propertyId },
+  });
+
+  revalidatePath("/");
+  revalidatePath("/properties");
+  revalidatePath("/dashboard");
+}
