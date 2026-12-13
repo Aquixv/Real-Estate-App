@@ -4,7 +4,7 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { createProperty } from "../actions";
 import styles from "../dashboard.module.css";
-
+import CustomSelect from "@/components/CustomSelect";
 const STATES = ["Lagos", "Abuja", "Rivers", "Oyo", "Ogun", "Enugu"];
 
 export default async function NewPropertyPage() {
@@ -49,22 +49,24 @@ export default async function NewPropertyPage() {
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="category">Category *</label>
-            <select id="category" name="category" required>
-              <option value="For Sale">For Sale</option>
-              <option value="For Rent">For Rent</option>
-            </select>
-          </div>
+  <label>Category *</label>
+  <CustomSelect
+    name="category"
+    variant="form"
+    defaultValue="For Sale"
+    options={["For Sale", "For Rent"]}
+  />
+</div>
 
-          <div className={styles.field}>
-            <label htmlFor="type">Property Type *</label>
-            <select id="type" name="type" required>
-              <option value="Flat / Apartment">Flat / Apartment</option>
-              <option value="House">House</option>
-              <option value="Land">Land</option>
-              <option value="Commercial">Commercial</option>
-            </select>
-          </div>
+<div className={styles.field}>
+  <label>Property Type *</label>
+  <CustomSelect
+    name="type"
+    variant="form"
+    defaultValue="Flat / Apartment"
+    options={["Flat / Apartment", "House", "Land", "Commercial"]}
+  />
+</div>
 
           <div className={styles.field}>
             <label htmlFor="price">Price (₦ Naira) *</label>
@@ -79,15 +81,14 @@ export default async function NewPropertyPage() {
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="state">State *</label>
-            <select id="state" name="state" required>
-              {STATES.map((st) => (
-                <option key={st} value={st}>
-                  {st}
-                </option>
-              ))}
-            </select>
-          </div>
+  <label>State *</label>
+  <CustomSelect
+    name="state"
+    variant="form"
+    defaultValue={STATES[0]}
+    options={STATES}
+  />
+</div>
 
           <div className={styles.field}>
             <label htmlFor="area">Neighborhood / Area *</label>
@@ -131,23 +132,29 @@ export default async function NewPropertyPage() {
           </div>
 
           <div className={styles.field}>
-            <label htmlFor="furnishing">Furnishing</label>
-            <select id="furnishing" name="furnishing" defaultValue="Unfurnished">
-              <option value="Unfurnished">Unfurnished</option>
-              <option value="Semi-Furnished">Semi-Furnished</option>
-              <option value="Furnished">Furnished</option>
-            </select>
-          </div>
+  <label>Furnishing</label>
+  <CustomSelect
+    name="furnishing"
+    variant="form"
+    defaultValue="Unfurnished"
+    options={["Unfurnished", "Semi-Furnished", "Furnished"]}
+  />
+</div>
 
-          <div className={styles.field}>
-            <label htmlFor="powerSupply">Power Supply</label>
-            <select id="powerSupply" name="powerSupply" defaultValue="Prepaid Meter">
-              <option value="24/7 Estate Power">24/7 Estate Power</option>
-              <option value="Band A Grid">Band A Grid</option>
-              <option value="Solar + Inverter">Solar + Inverter</option>
-              <option value="Prepaid Meter">Prepaid Meter</option>
-            </select>
-          </div>
+<div className={styles.field}>
+  <label>Power Supply</label>
+  <CustomSelect
+    name="powerSupply"
+    variant="form"
+    defaultValue="Prepaid Meter"
+    options={[
+      "24/7 Estate Power",
+      "Band A Grid",
+      "Solar + Inverter",
+      "Prepaid Meter",
+    ]}
+  />
+</div>
 
           <div className={`${styles.field} ${styles.fullWidth}`}>
             <label htmlFor="image">Image URL (Unsplash)</label>
