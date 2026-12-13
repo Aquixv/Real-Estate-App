@@ -117,7 +117,6 @@
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -126,6 +125,8 @@
   position: relative;
   height: 200px;
   display: block;
+  overflow: hidden;
+  border-radius: 11px 11px 0 0;
 }
 
 .image {

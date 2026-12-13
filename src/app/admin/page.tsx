@@ -11,6 +11,7 @@ import {
   updateUserRole,
 } from "./actions";
 import styles from "../dashboard/dashboard.module.css";
+import CustomSelect from "@/components/CustomSelect";
 
 export default async function AdminPage() {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -32,7 +33,11 @@ export default async function AdminPage() {
       orderBy: { createdAt: "desc" },
     }),
   ]);
-
+const ROLE_OPTIONS = [
+  { label: "USER", value: "USER" },
+  { label: "AGENT", value: "AGENT" },
+  { label: "ADMIN", value: "ADMIN" },
+];
   return (
     <main className={styles.pageWrapper}>
       <header className={styles.header}>
@@ -110,7 +115,7 @@ export default async function AdminPage() {
               >
                 <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "0.5rem" }}>
                   <Link href={`/properties/${report.propertyId}`} className={styles.cardTitle}>
-                    {report.property.title} →
+                    {report.property.title}
                   </Link>
                   <span className={styles.roleBadge} style={{ marginBottom: 0 }}>
                     {report.reason}
@@ -164,22 +169,12 @@ export default async function AdminPage() {
 
               <form action={updateUserRole} style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                 <input type="hidden" name="userId" value={u.id} />
-                <select
-                  name="role"
-                  defaultValue={u.role}
-                  style={{
-                    padding: "0.45rem 0.75rem",
-                    borderRadius: "8px",
-                    border: "1px solid var(--border-strong)",
-                    background: "var(--bg-subtle)",
-                    color: "var(--text-primary)",
-                    fontSize: "0.85rem",
-                  }}
-                >
-                  <option value="USER">USER</option>
-                  <option value="AGENT">AGENT</option>
-                  <option value="ADMIN">ADMIN</option>
-                </select>
+                <CustomSelect
+  name="role"
+  defaultValue={u.role}
+  options={ROLE_OPTIONS}
+  align="right"
+/>
                 <button
                   type="submit"
                   className={styles.primaryBtn}

@@ -84,3 +84,7 @@ select option {
   background-color: var(--bg-card);
   color: var(--text-primary);
 }
+.searchSelect option {
+  background-color: #111827;
+  color: #f9fafb;
+}
