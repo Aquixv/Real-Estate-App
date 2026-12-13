@@ -77,3 +77,8 @@
   color: var(--accent);
   font-weight: 600;
 }
+.triggerForm {
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+}

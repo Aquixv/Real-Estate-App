@@ -3,19 +3,20 @@
 import { useState, useRef, useEffect } from "react";
 import styles from "./CustomSelect.module.css";
 
-interface Option {
+export interface SelectOption {
   label: string;
   value: string;
 }
 
 interface CustomSelectProps {
-  options: Option[];
+  options: (SelectOption | string)[];
   name?: string;
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
   placeholder?: string;
   align?: "left" | "right";
+  variant?: "compact" | "form";
 }
 
 export default function CustomSelect({
@@ -26,13 +27,18 @@ export default function CustomSelect({
   onChange,
   placeholder = "Select...",
   align = "left",
+  variant = "compact",
 }: CustomSelectProps) {
+  const normalizedOptions: SelectOption[] = options.map((opt) =>
+    typeof opt === "string" ? { label: opt, value: opt } : opt
+  );
+
   const [open, setOpen] = useState(false);
   const [internalValue, setInternalValue] = useState(defaultValue ?? value ?? "");
   const ref = useRef<HTMLDivElement>(null);
 
   const currentValue = value !== undefined ? value : internalValue;
-  const selected = options.find((o) => o.value === currentValue);
+  const selected = normalizedOptions.find((o) => o.value === currentValue);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -58,7 +64,7 @@ export default function CustomSelect({
 
       <button
         type="button"
-        className={styles.trigger}
+        className={`${styles.trigger} ${variant === "form" ? styles.triggerForm : ""}`}
         onClick={() => setOpen((prev) => !prev)}
       >
         <span>{selected ? selected.label : placeholder}</span>
@@ -72,7 +78,7 @@ export default function CustomSelect({
           className={`${styles.menu} ${align === "right" ? styles.alignRight : ""}`}
           role="listbox"
         >
-          {options.map((opt) => (
+          {normalizedOptions.map((opt) => (
             <li
               key={opt.value}
               role="option"

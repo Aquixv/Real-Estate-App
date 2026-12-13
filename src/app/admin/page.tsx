@@ -132,11 +132,11 @@ const ROLE_OPTIONS = [
                 <div style={{ display: "flex", gap: "1rem", marginTop: "0.25rem" }}>
                   <form action={dismissReport.bind(null, report.id)}>
                     <button type="submit" className={styles.secondaryBtn} style={{ marginTop: 0, padding: "0.45rem 1rem" }}>
-                      Keep Listing (Dismiss)
+                      Dismiss
                     </button>
                   </form>
                   <form action={deleteReportedProperty.bind(null, report.propertyId)}>
-                    <button type="submit" className={styles.removeBtn}>
+                    <button type="submit" className={styles.dangerBtn}>
                       Delete Property
                     </button>
                   </form>
