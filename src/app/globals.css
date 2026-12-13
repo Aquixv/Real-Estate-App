@@ -4,10 +4,18 @@
   margin: 0;
   padding: 0;
 }
-
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
 /* 2. Global Brand Variables */
 :root {
     --color-background: #ffffff;
+    color-scheme: light;
   --color-text-main: #1a1a1a;
   --color-text-muted: #4a4a4a;
   --color-accent-gold: #bfa173;
@@ -30,6 +38,7 @@
   --cta-text-accent:#ffffff;
 }
 [data-theme="dark"] {
+  color-scheme: dark;
   --cta-text-accent:black;
   --cta-btn-accent:#ffffeef6;
   --bg-page: #0b0f19;
@@ -70,4 +79,8 @@ h1, h2, h3, h4, h5, h6 {
 img {
   display: block;
   max-width: 100%;
+}
+select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
 }
