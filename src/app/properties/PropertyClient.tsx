@@ -7,7 +7,7 @@ import Link from "next/link";
 import FavoriteButton from "@/components/FavoriteButton";
 import type { Property } from "@/generated/prisma/client";
 import styles from "./properties.module.css";
-
+import CustomSelect from "@/components/CustomSelect";
 const NIGERIAN_STATES = ["Lagos", "Abuja", "Rivers", "Oyo", "Ogun", "Enugu"];
 
 const LocationIcon = () => (
@@ -341,14 +341,15 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
           <div className={styles.filterBody}>
             <div className={styles.filterGroup}>
               <label>State</label>
-              <select value={searchState} onChange={(e) => setSearchState(e.target.value)}>
-                <option value="All">Any state</option>
-                {NIGERIAN_STATES.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
+              <div className={styles.field}>
+  <label>State *</label>
+  <CustomSelect
+    name="state"
+    variant="form"
+    defaultValue={NIGERIAN_STATES[0]}
+    options={NIGERIAN_STATES}
+  />
+</div>
             </div>
 
             <div className={styles.filterGroup}>
@@ -409,3 +410,4 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
     </main>
   );
 }
+//Bruh
