@@ -16,7 +16,8 @@ interface CustomSelectProps {
   onChange?: (value: string) => void;
   placeholder?: string;
   align?: "left" | "right";
-  variant?: "compact" | "form";
+  variant?: "compact" | "form" | "hero";
+  style?: React.CSSProperties;
 }
 
 export default function CustomSelect({
@@ -28,6 +29,7 @@ export default function CustomSelect({
   placeholder = "Select...",
   align = "left",
   variant = "compact",
+  style,
 }: CustomSelectProps) {
   const normalizedOptions: SelectOption[] = options.map((opt) =>
     typeof opt === "string" ? { label: opt, value: opt } : opt
@@ -58,18 +60,25 @@ export default function CustomSelect({
     setOpen(false);
   };
 
+  const variantClass =
+    variant === "form"
+      ? styles.triggerForm
+      : variant === "hero"
+      ? styles.triggerHero
+      : "";
+
   return (
     <div className={styles.wrapper} ref={ref}>
       {name && <input type="hidden" name={name} value={currentValue} />}
 
       <button
         type="button"
-        className={`${styles.trigger} ${variant === "form" ? styles.triggerForm : ""}`}
+        style={style}
+        className={`${styles.trigger} ${variantClass}`}
         onClick={() => setOpen((prev) => !prev)}
       >
         <span>{selected ? selected.label : placeholder}</span>
         <span className={`${styles.chevron} ${open ? styles.chevronOpen : ""}`}>
-          ▾
         </span>
       </button>
 

@@ -9,12 +9,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.5rem 0.8rem;
   border-radius: 8px;
   border: 1px solid var(--border-strong);
   background: var(--bg-subtle);
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
   text-align: left;
@@ -25,11 +25,29 @@
   border-color: var(--text-primary);
 }
 
+.triggerForm {
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.triggerHero {
+  padding: 0.2rem 0;
+  border: none;
+  background: transparent;
+  color: #f9fafb;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.triggerHero:hover {
+  border-color: transparent;
+}
+
 .chevron {
   font-size: 0.8rem;
   opacity: 0.75;
   transition: transform 0.2s ease;
-  display: none;
 }
 
 .chevronOpen {
@@ -42,16 +60,40 @@
   left: 0;
   min-width: 100%;
   width: max-content;
-  max-height: 240px;
+  max-height: 185px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   list-style: none;
   padding: 0.35rem;
   margin: 0;
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
   z-index: 50;
+
+  /* Firefox scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Chrome / Edge / Safari scrollbar */
+.menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.menu::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+
+.menu::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.menu::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }
 
 .alignRight {
@@ -60,9 +102,9 @@
 }
 
 .option {
-  padding: 0.5rem 0.8rem;
+  padding: 0.55rem 0.8rem;
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--text-primary);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -76,9 +118,4 @@
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
-}
-.triggerForm {
-  padding: 0.8rem 1rem;
-  font-size: 0.95rem;
-  font-weight: 400;
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { toggleSaveProperty } from "@/app/actions/saved";
 import styles from "./propertyDetail.module.css";
 import { submitReport } from "@/app/actions/report";
-
+import CustomSelect from "@/components/CustomSelect";
 interface PropertyActionsProps {
   propertyId: string;
   initialSaved: boolean;
@@ -62,6 +62,13 @@ const handleReportSubmit = (e: React.FormEvent) => {
   const handleReport = () => {
     if (!reported) setReported(true);
   };
+  const REPORT_REASONS = [
+  "Fake or scam listing",
+  "Already sold / rented",
+  "Misleading price or photos",
+  "Duplicate / spam",
+  "Other",
+];
 
   return (
     <div className={styles.actionPillGroup}>
@@ -92,23 +99,13 @@ const handleReportSubmit = (e: React.FormEvent) => {
         Report Listing
       </h3>
       <form onSubmit={handleReportSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-        <select
-          value={reportReason}
-          onChange={(e) => setReportReason(e.target.value)}
-          style={{
-            padding: "0.75rem",
-            borderRadius: "8px",
-            border: "1px solid var(--border-strong)",
-            background: "var(--bg-subtle)",
-            color: "var(--text-primary)",
-          }}
-        >
-          <option value="Fake or scam listing">Fake or scam listing</option>
-          <option value="Already sold / rented">Already sold / rented</option>
-          <option value="Misleading price or photos">Misleading price or photos</option>
-          <option value="Duplicate / spam">Duplicate / spam</option>
-          <option value="Other">Other</option>
-        </select>
+        <CustomSelect
+  variant="form"
+  options={REPORT_REASONS}
+  value={reportReason}
+  onChange={setReportReason}
+/>
+
 
         <textarea
           rows={3}

@@ -96,6 +96,19 @@ const FilterIcon = () => (
     <line x1="10" y1="18" x2="14" y2="18" />
   </svg>
 );
+const ToiletIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18" />
+    <path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8" />
+  </svg>
+);
+
+const ParkingIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="3" />
+    <path d="M9 17V7h4a3 3 0 0 1 0 6H9" />
+  </svg>
+);
 
 interface PropertiesClientProps {
   initialProperties: Property[];
@@ -302,19 +315,11 @@ export default function PropertiesClient({
                                 <BathIcon /> {prop.baths} {prop.baths === 1 ? "bath" : "baths"}
                               </span>
                               <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                                <img
-                                  style={{ width: "16px", height: "16px", objectFit: "contain" }}
-                                  src="https://www.svgrepo.com/show/490421/toilet.svg"
-                                  alt=""
-                                />{" "}
+                               <ToiletIcon/>
                                 {prop.toilets} Toilets
                               </span>
                               <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                                <img
-                                  style={{ width: "16px", height: "16px", objectFit: "contain" }}
-                                  src="https://www.svgrepo.com/show/308311/parking-garage-transportation-car-parking.svg"
-                                  alt=""
-                                />{" "}
+                                <ParkingIcon/>
                                 {prop.parking} Parking
                               </span>
                             </>
