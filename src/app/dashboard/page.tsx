@@ -1,15 +1,31 @@
+import { Suspense } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { toggleSaveProperty } from "@/app/actions/saved";
 import { deleteProperty } from "./actions";
 import FavoriteButton from "@/components/FavoriteButton";
 import styles from "./dashboard.module.css";
 
-export default async function DashboardPage() {
+const LocationIcon = () => (
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+  </svg>
+);
+
+async function DashboardContent() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -21,25 +37,22 @@ export default async function DashboardPage() {
   const user = session.user;
   const isAgent = user.role === "AGENT" || user.role === "ADMIN";
 
-  const savedRows = await prisma.savedProperty.findMany({
-    where: { userId: user.id },
-    include: { property: true },
-    orderBy: { createdAt: "desc" },
-  });
-  const myListings = isAgent
-  ? await prisma.property.findMany({
+  const [savedRows, myListings] = await Promise.all([
+    prisma.savedProperty.findMany({
       where: { userId: user.id },
+      include: { property: true },
       orderBy: { createdAt: "desc" },
-    })
-  : [];
-  const LocationIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-    <circle cx="12" cy="10" r="3"></circle>
-  </svg>
-);
+    }),
+    isAgent
+      ? prisma.property.findMany({
+          where: { userId: user.id },
+          orderBy: { createdAt: "desc" },
+        })
+      : Promise.resolve([]),
+  ]);
+
   return (
-    <main className={styles.pageWrapper}>
+    <>
       <header className={styles.header}>
         <div>
           <span className={styles.roleBadge}>{user.role}</span>
@@ -49,10 +62,10 @@ export default async function DashboardPage() {
 
         <div className={styles.headerActions}>
           {user.role === "ADMIN" && (
-    <Link href="/admin" className={styles.secondaryBtn} style={{ marginTop: 0 }}>
-      Admin Panel
-    </Link>
-  )}
+            <Link href="/admin" className={styles.secondaryBtn} style={{ marginTop: 0 }}>
+              Admin Panel
+            </Link>
+          )}
           {isAgent ? (
             <Link href="/dashboard/new" className={styles.primaryBtn}>
               Post a Property
@@ -64,77 +77,81 @@ export default async function DashboardPage() {
           )}
         </div>
       </header>
+
       {isAgent && (
-  <section className={styles.section} style={{ marginBottom: "4rem" }}>
-    <div className={styles.sectionHeader}>
-      <h2 className={styles.sectionTitle}>
-        My Listings ({myListings.length})
-      </h2>
-      <Link href="/dashboard/new" className={styles.link}>
-        Add new
-      </Link>
-    </div>
+        <section className={styles.section} style={{ marginBottom: "4rem" }}>
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>
+              My Listings ({myListings.length})
+            </h2>
+            <Link href="/dashboard/new" className={styles.link}>
+              Add new
+            </Link>
+          </div>
 
-    {myListings.length === 0 ? (
-      <div className={styles.emptyState}>
-        <h3>You haven&apos;t posted any properties yet</h3>
-        <p>Publish your first listing to start receiving direct WhatsApp &amp; call leads.</p>
-        <Link href="/dashboard/new" className={styles.secondaryBtn}>
-          Post a Property
-        </Link>
-      </div>
-    ) : (
-      <div className={styles.grid}>
-        {myListings.map((property) => {
-          const handleDelete = async () => {
-            "use server";
-            await deleteProperty(property.id);
-          };
-
-          return (
-            <article key={property.id} className={styles.card}>
-              <Link href={`/properties/${property.id}`} className={styles.imageWrapper}>
-                <Image
-                  src={property.image}
-                  alt={property.title}
-                  fill
-                  className={styles.image}
-                />
-                <span className={styles.categoryTag}>{property.category}</span>
+          {myListings.length === 0 ? (
+            <div className={styles.emptyState}>
+              <h3>You haven&apos;t posted any properties yet</h3>
+              <p>Publish your first listing to start receiving direct WhatsApp &amp; call leads.</p>
+              <Link href="/dashboard/new" className={styles.secondaryBtn}>
+                Post a Property
               </Link>
+            </div>
+          ) : (
+            <div className={styles.grid}>
+              {myListings.map((property) => {
+                const handleDelete = async () => {
+                  "use server";
+                  await deleteProperty(property.id);
+                };
 
-              <div className={styles.cardBody}>
-                <p className={styles.price}>₦{property.price.toLocaleString()}</p>
-                <Link href={`/properties/${property.id}`} className={styles.cardTitle}>
-                  {property.title}
-                </Link>
-                <p className={styles.location}>📍 {property.location}</p>
+                return (
+                  <article key={property.id} className={styles.card}>
+                    <Link href={`/properties/${property.id}`} className={styles.imageWrapper}>
+                      <Image
+                        src={property.image}
+                        alt={property.title}
+                        fill
+                        className={styles.image}
+                      />
+                      <span className={styles.categoryTag}>{property.category}</span>
+                    </Link>
 
-                <div className={styles.cardFooter}>
-                  <Link href={`/properties/${property.id}`} className={styles.viewLink}>
-                    View live
-                  </Link>
-                  <form action={handleDelete}>
-                    <button type="submit" className={styles.removeBtn}>
-                      Delete
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    )}
-  </section>
-)}
+                    <div className={styles.cardBody}>
+                      <p className={styles.price}>₦{property.price.toLocaleString()}</p>
+                      <Link href={`/properties/${property.id}`} className={styles.cardTitle}>
+                        {property.title}
+                      </Link>
+                      <p className={styles.location}>
+                        <LocationIcon /> {property.location}
+                      </p>
+
+                      <div className={styles.cardFooter}>
+                        <Link href={`/properties/${property.id}`} className={styles.viewLink}>
+                          View live
+                        </Link>
+                        <form action={handleDelete}>
+                          <button type="submit" className={styles.removeBtn}>
+                            Delete
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>
             Saved Properties ({savedRows.length})
           </h2>
           <Link href="/properties" className={styles.link}>
-            Browse more 
+            Browse more
           </Link>
         </div>
 
@@ -150,40 +167,55 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div className={styles.grid}>
-            {savedRows.map(({ property }) => {
-              
-              return (
-                <article key={property.id} className={styles.card}>
-                  <Link href={`/properties/${property.id}`} className={styles.imageWrapper}>
+            {savedRows.map(({ property }) => (
+              <article key={property.id} className={styles.card}>
+                <Link href={`/properties/${property.id}`} className={styles.imageWrapper}>
                   <FavoriteButton propertyId={property.id} initialSaved={true} />
-                    <Image
-                      src={property.image}
-                      alt={property.title}
-                      fill
-                      className={styles.image}
-                    />
-                    <span className={styles.categoryTag}>{property.category}</span>
+                  <Image
+                    src={property.image}
+                    alt={property.title}
+                    fill
+                    className={styles.image}
+                  />
+                  <span className={styles.categoryTag}>{property.category}</span>
+                </Link>
+
+                <div className={styles.cardBody}>
+                  <p className={styles.price}>₦{property.price.toLocaleString()}</p>
+                  <Link href={`/properties/${property.id}`} className={styles.cardTitle}>
+                    {property.title}
                   </Link>
+                  <p className={styles.location}>
+                    <LocationIcon /> {property.location}
+                  </p>
 
-                  <div className={styles.cardBody}>
-                    <p className={styles.price}>₦{property.price.toLocaleString()}</p>
-                    <Link href={`/properties/${property.id}`} className={styles.cardTitle}>
-                      {property.title}
+                  <div className={styles.cardFooter}>
+                    <Link href={`/properties/${property.id}`} className={styles.viewLink}>
+                      View details
                     </Link>
-                    <p className={styles.location}><LocationIcon/> {property.location}</p>
-
-                    <div className={styles.cardFooter}>
-                      <Link href={`/properties/${property.id}`} className={styles.viewLink}>
-                        View details
-                      </Link>
-                    </div>
                   </div>
-                </article>
-              );
-            })}
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </section>
+    </>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <main className={styles.pageWrapper}>
+      <Suspense
+        fallback={
+          <div className={styles.emptyState}>
+            <p>Loading dashboard...</p>
+          </div>
+        }
+      >
+        <DashboardContent />
+      </Suspense>
     </main>
   );
 }

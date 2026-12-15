@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -5,9 +6,10 @@ import { auth } from "@/lib/auth";
 import { createProperty } from "../actions";
 import styles from "../dashboard.module.css";
 import CustomSelect from "@/components/CustomSelect";
+
 const STATES = ["Lagos", "Abuja", "Rivers", "Oyo", "Ogun", "Enugu"];
 
-export default async function NewPropertyPage() {
+async function NewPropertyForm() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -21,19 +23,10 @@ export default async function NewPropertyPage() {
   }
 
   return (
-    <main className={styles.pageWrapper}>
-      <header className={styles.header}>
-        <div>
-          <span className={styles.roleBadge}>NEW LISTING</span>
-          <h1 className={styles.title}>Post a Property</h1>
-          <p className={styles.subtitle}>
-            Your listing will go live immediately under {session.user.name}.
-          </p>
-        </div>
-        <Link href="/dashboard" className={styles.secondaryBtn}>
-          Back to Dashboard
-        </Link>
-      </header>
+    <>
+      <p className={styles.subtitle} style={{ marginBottom: "1.5rem" }}>
+        Your listing will go live immediately under {session.user.name}.
+      </p>
 
       <form action={createProperty} className={styles.formCard}>
         <div className={styles.formGrid}>
@@ -49,24 +42,24 @@ export default async function NewPropertyPage() {
           </div>
 
           <div className={styles.field}>
-  <label>Category *</label>
-  <CustomSelect
-    name="category"
-    variant="form"
-    defaultValue="For Sale"
-    options={["For Sale", "For Rent"]}
-  />
-</div>
+            <label>Category *</label>
+            <CustomSelect
+              name="category"
+              variant="form"
+              defaultValue="For Sale"
+              options={["For Sale", "For Rent"]}
+            />
+          </div>
 
-<div className={styles.field}>
-  <label>Property Type *</label>
-  <CustomSelect
-    name="type"
-    variant="form"
-    defaultValue="Flat / Apartment"
-    options={["Flat / Apartment", "House", "Land", "Commercial"]}
-  />
-</div>
+          <div className={styles.field}>
+            <label>Property Type *</label>
+            <CustomSelect
+              name="type"
+              variant="form"
+              defaultValue="Flat / Apartment"
+              options={["Flat / Apartment", "House", "Land", "Commercial"]}
+            />
+          </div>
 
           <div className={styles.field}>
             <label htmlFor="price">Price (₦ Naira) *</label>
@@ -81,14 +74,14 @@ export default async function NewPropertyPage() {
           </div>
 
           <div className={styles.field}>
-  <label>State *</label>
-  <CustomSelect
-    name="state"
-    variant="form"
-    defaultValue={STATES[0]}
-    options={STATES}
-  />
-</div>
+            <label>State *</label>
+            <CustomSelect
+              name="state"
+              variant="form"
+              defaultValue={STATES[0]}
+              options={STATES}
+            />
+          </div>
 
           <div className={styles.field}>
             <label htmlFor="area">Neighborhood / Area *</label>
@@ -132,29 +125,29 @@ export default async function NewPropertyPage() {
           </div>
 
           <div className={styles.field}>
-  <label>Furnishing</label>
-  <CustomSelect
-    name="furnishing"
-    variant="form"
-    defaultValue="Unfurnished"
-    options={["Unfurnished", "Semi-Furnished", "Furnished"]}
-  />
-</div>
+            <label>Furnishing</label>
+            <CustomSelect
+              name="furnishing"
+              variant="form"
+              defaultValue="Unfurnished"
+              options={["Unfurnished", "Semi-Furnished", "Furnished"]}
+            />
+          </div>
 
-<div className={styles.field}>
-  <label>Power Supply</label>
-  <CustomSelect
-    name="powerSupply"
-    variant="form"
-    defaultValue="Prepaid Meter"
-    options={[
-      "24/7 Estate Power",
-      "Band A Grid",
-      "Solar + Inverter",
-      "Prepaid Meter",
-    ]}
-  />
-</div>
+          <div className={styles.field}>
+            <label>Power Supply</label>
+            <CustomSelect
+              name="powerSupply"
+              variant="form"
+              defaultValue="Prepaid Meter"
+              options={[
+                "24/7 Estate Power",
+                "Band A Grid",
+                "Solar + Inverter",
+                "Prepaid Meter",
+              ]}
+            />
+          </div>
 
           <div className={`${styles.field} ${styles.fullWidth}`}>
             <label htmlFor="image">Image URL (Unsplash)</label>
@@ -187,6 +180,32 @@ export default async function NewPropertyPage() {
           Publish Property
         </button>
       </form>
+    </>
+  );
+}
+
+export default function NewPropertyPage() {
+  return (
+    <main className={styles.pageWrapper}>
+      <header className={styles.header}>
+        <div>
+          <span className={styles.roleBadge}>NEW LISTING</span>
+          <h1 className={styles.title}>Post a Property</h1>
+        </div>
+        <Link href="/dashboard" className={styles.secondaryBtn}>
+          Back to Dashboard
+        </Link>
+      </header>
+
+      <Suspense
+        fallback={
+          <div className={styles.emptyState}>
+            <p>Loading listing form...</p>
+          </div>
+        }
+      >
+        <NewPropertyForm />
+      </Suspense>
     </main>
   );
 }
