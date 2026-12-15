@@ -114,6 +114,18 @@
 .searchButton:hover {
   background-color: var(--cta-btn-accent);
 }
+.triggerHero {
+  background: transparent;
+  border: none;
+  padding: 0.2rem 0;
+  color: #f9fafb;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.triggerHero:hover {
+  border-color: transparent;
+}
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {

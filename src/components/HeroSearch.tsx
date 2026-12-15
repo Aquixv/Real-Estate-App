@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./HeroSearch.module.css";
+import CustomSelect from "./CustomSelect";
 
 export default function HeroSearch() {
   const router = useRouter();
@@ -38,7 +39,20 @@ export default function HeroSearch() {
 
     router.push(`/properties?${params.toString()}`);
   };
-
+const MAX_PRICE_OPTIONS = [
+  { label: "Any price", value: "All" },
+  { label: "Up to ₦5M", value: "5000000" },
+  { label: "Up to ₦20M", value: "20000000" },
+  { label: "Up to ₦200M", value: "200000000" },
+  { label: "Up to ₦500M", value: "500000000" },
+];
+const TYPE_OPTIONS = [
+  { label: "Any type", value: "All" },
+  { label: "Flat / Apartment", value: "Flat / Apartment" },
+  { label: "House", value: "House" },
+  { label: "Land", value: "Land" },
+  { label: "Commercial", value: "Commercial" },
+];
   return (
     <div className={styles.searchWrapper}>
       {/* Tabs */}
@@ -76,34 +90,22 @@ export default function HeroSearch() {
 
         <div className={styles.inputGroup}>
           <label className={styles.label}>Property Type</label>
-          <select
-            className={styles.select}
-            value={propertyType}
-            onChange={(e) => setPropertyType(e.target.value)}
-          >
-            <option value="All">Any type</option>
-            <option value="House">Houses</option>
-            <option value="Flat / Apartment">Flats / Apartments</option>
-            <option value="Land">Lands</option>
-            <option value="Commercial">Commercial</option>
-          </select>
+                        <CustomSelect
+                          options={TYPE_OPTIONS}
+    variant="form"
+    defaultValue="Prepaid Meter"
+                        />
         </div>
 
         <div className={styles.divider}></div>
 
         <div className={styles.inputGroup}>
           <label className={styles.label}>Max Price</label>
-          <select
-            className={styles.select}
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
-          >
-            <option value="All">Any price</option>
-            <option value="5000000">Up to ₦5M</option>
-            <option value="20000000">Up to ₦20M</option>
-            <option value="200000000">Up to ₦200M</option>
-            <option value="500000000">Up to ₦500M</option>
-          </select>
+              <CustomSelect
+                options={MAX_PRICE_OPTIONS}
+                value={maxPrice}
+                onChange={setMaxPrice}
+              />
         </div>
 
         <button type="submit" className={styles.searchButton}>
