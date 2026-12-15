@@ -47,12 +47,13 @@
   border-radius: 50px;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
-  color: #374151;
+  color: var(--text-secondary);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
 }
+
 
 .pill:hover {
   border-color: var(--accent);
@@ -77,12 +78,19 @@
   align-items: start;
 }
 
-.resultsBar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
+  .resultsBar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg-page) 80%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.75rem 0;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
 
 .resultsCount {
   font-size: 0.95rem;

@@ -5,10 +5,52 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import FavoriteButton from "@/components/FavoriteButton";
+import CustomSelect from "@/components/CustomSelect";
 import type { Property } from "@/generated/prisma/client";
 import styles from "./properties.module.css";
-import CustomSelect from "@/components/CustomSelect";
+
 const NIGERIAN_STATES = ["Lagos", "Abuja", "Rivers", "Oyo", "Ogun", "Enugu"];
+
+const STATE_OPTIONS = [
+  { label: "All states", value: "All" },
+  ...NIGERIAN_STATES.map((st) => ({ label: st, value: st })),
+];
+
+const CATEGORY_OPTIONS = [
+  { label: "All categories", value: "All" },
+  { label: "For Sale", value: "For Sale" },
+  { label: "For Rent", value: "For Rent" },
+];
+
+const TYPE_OPTIONS = [
+  { label: "Any type", value: "All" },
+  { label: "Flat / Apartment", value: "Flat / Apartment" },
+  { label: "House", value: "House" },
+  { label: "Land", value: "Land" },
+  { label: "Commercial", value: "Commercial" },
+];
+
+const MAX_PRICE_OPTIONS = [
+  { label: "Any price", value: "All" },
+  { label: "Up to ₦5M", value: "5000000" },
+  { label: "Up to ₦20M", value: "20000000" },
+  { label: "Up to ₦200M", value: "200000000" },
+  { label: "Up to ₦500M", value: "500000000" },
+];
+
+const BED_OPTIONS = [
+  { label: "Any beds", value: "All" },
+  { label: "1+ Beds", value: "1" },
+  { label: "2+ Beds", value: "2" },
+  { label: "3+ Beds", value: "3" },
+  { label: "4+ Beds", value: "4" },
+];
+
+const SORT_OPTIONS = [
+  { label: "Sort: Default", value: "default" },
+  { label: "Price: Low to High", value: "price-asc" },
+  { label: "Price: High to Low", value: "price-desc" },
+];
 
 const LocationIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -60,7 +102,10 @@ interface PropertiesClientProps {
   initialSavedIds: string[];
 }
 
-export default function PropertiesClient({ initialProperties, initialSavedIds }: PropertiesClientProps) {
+export default function PropertiesClient({
+  initialProperties,
+  initialSavedIds,
+}: PropertiesClientProps) {
   const searchParams = useSearchParams();
 
   const [searchState, setSearchState] = useState(searchParams.get("state") || "All");
@@ -81,7 +126,6 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
     setAgent(searchParams.get("agent") || "All");
   }, [searchParams]);
 
-  // Prevent background scrolling while the mobile drawer is open
   useEffect(() => {
     document.body.style.overflow = isFilterOpen ? "hidden" : "";
     return () => {
@@ -125,7 +169,6 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
 
   return (
     <main className={styles.pageWrapper}>
-      {/* Top Header & Quick Pills */}
       <header className={styles.header}>
         <h1 className={styles.title}>
           {agent !== "All" ? `Properties by ${agent}` : "Property in Nigeria"}
@@ -138,6 +181,7 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
           <span className={styles.pillLabel}>Browse by state:</span>
           <div className={styles.pills}>
             <button
+              type="button"
               className={`${styles.pill} ${searchState === "All" ? styles.pillActive : ""}`}
               onClick={() => setSearchState("All")}
             >
@@ -146,6 +190,7 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
             {NIGERIAN_STATES.map((st) => (
               <button
                 key={st}
+                type="button"
                 className={`${styles.pill} ${searchState === st ? styles.pillActive : ""}`}
                 onClick={() => setSearchState(st)}
               >
@@ -157,7 +202,6 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
       </header>
 
       <div className={styles.contentGrid}>
-        {/* Left Column: Sort Bar + Property Cards */}
         <section className={styles.listingsColumn}>
           <div className={styles.resultsBar}>
             <span className={styles.resultsCount}>
@@ -178,15 +222,12 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
                 )}
               </button>
 
-              <select
-                className={styles.sortSelect}
+              <CustomSelect
+                options={SORT_OPTIONS}
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-              >
-                <option value="default">Sort: Default</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
+                onChange={setSortBy}
+                align="right"
+              />
             </div>
           </div>
 
@@ -194,7 +235,7 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
             <div className={styles.emptyState}>
               <h3>No properties match your filters</h3>
               <p>Try adjusting your price range or clearing your filters.</p>
-              <button onClick={clearFilters} className={styles.clearBtn}>
+              <button type="button" onClick={clearFilters} className={styles.clearBtn}>
                 Reset Filters
               </button>
             </div>
@@ -206,7 +247,10 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
                 return (
                   <article key={prop.id} className={styles.card}>
                     <Link href={`/properties/${prop.id}`} className={styles.cardImageWrapper}>
-                    <FavoriteButton propertyId={prop.id} initialSaved={initialSavedIds.includes(prop.id)}/>
+                      <FavoriteButton
+                        propertyId={prop.id}
+                        initialSaved={initialSavedIds.includes(prop.id)}
+                      />
                       <Image
                         src={prop.image}
                         alt={prop.title}
@@ -304,7 +348,6 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
           )}
         </section>
 
-        {/* Mobile Backdrop */}
         {isFilterOpen && (
           <div
             className={styles.filterBackdrop}
@@ -313,7 +356,6 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
           />
         )}
 
-        {/* Right Column on Desktop / Slide-Up Bottom Sheet on Mobile */}
         <aside
           className={`${styles.filterSidebar} ${
             isFilterOpen ? styles.filterSidebarOpen : ""
@@ -324,7 +366,7 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
           <div className={styles.filterHeader}>
             <h3>Advanced Filters</h3>
             <div className={styles.filterHeaderActions}>
-              <button onClick={clearFilters} className={styles.clearLink}>
+              <button type="button" onClick={clearFilters} className={styles.clearLink}>
                 Clear all
               </button>
               <button
@@ -341,57 +383,47 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
           <div className={styles.filterBody}>
             <div className={styles.filterGroup}>
               <label>State</label>
-              <div className={styles.field}>
-  <label>State *</label>
-  <CustomSelect
-    name="state"
-    variant="form"
-    defaultValue={NIGERIAN_STATES[0]}
-    options={NIGERIAN_STATES}
-  />
-</div>
+              <CustomSelect
+                options={STATE_OPTIONS}
+                value={searchState}
+                onChange={setSearchState}
+              />
             </div>
 
             <div className={styles.filterGroup}>
               <label>Category</label>
-              <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                <option value="All">All categories</option>
-                <option value="For Sale">For Sale</option>
-                <option value="For Rent">For Rent</option>
-              </select>
+              <CustomSelect
+                options={CATEGORY_OPTIONS}
+                value={category}
+                onChange={setCategory}
+              />
             </div>
 
             <div className={styles.filterGroup}>
               <label>Property Type</label>
-              <select value={type} onChange={(e) => setType(e.target.value)}>
-                <option value="All">Any type</option>
-                <option value="Flat / Apartment">Flat / Apartment</option>
-                <option value="House">House</option>
-                <option value="Land">Land</option>
-                <option value="Commercial">Commercial</option>
-              </select>
+              <CustomSelect
+                options={TYPE_OPTIONS}
+                value={type}
+                onChange={setType}
+              />
             </div>
 
             <div className={styles.filterGroup}>
               <label>Max Price</label>
-              <select value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)}>
-                <option value="All">Any price</option>
-                <option value="5000000">Up to ₦5M</option>
-                <option value="20000000">Up to ₦20M</option>
-                <option value="200000000">Up to ₦200M</option>
-                <option value="500000000">Up to ₦500M</option>
-              </select>
+              <CustomSelect
+                options={MAX_PRICE_OPTIONS}
+                value={maxPrice}
+                onChange={setMaxPrice}
+              />
             </div>
 
             <div className={styles.filterGroup}>
               <label>Bedrooms</label>
-              <select value={minBeds} onChange={(e) => setMinBeds(e.target.value)}>
-                <option value="All">Any beds</option>
-                <option value="1">1+ Beds</option>
-                <option value="2">2+ Beds</option>
-                <option value="3">3+ Beds</option>
-                <option value="4">4+ Beds</option>
-              </select>
+              <CustomSelect
+                options={BED_OPTIONS}
+                value={minBeds}
+                onChange={setMinBeds}
+              />
             </div>
           </div>
 
@@ -410,4 +442,3 @@ export default function PropertiesClient({ initialProperties, initialSavedIds }:
     </main>
   );
 }
-//Bruh
