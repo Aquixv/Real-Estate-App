@@ -85,9 +85,12 @@
     background: color-mix(in srgb, var(--bg-page) 80%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    padding: 0.75rem 0;
+    align-items: center;
+    padding: 0.55rem 0;
     margin-bottom: 1rem;
     flex-wrap: wrap;
+    display: flex;
+    justify-content: space-between;
     gap: 0.75rem;
   }
 
