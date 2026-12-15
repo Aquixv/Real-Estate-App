@@ -356,7 +356,7 @@
   height: 38px;
   border-radius: 8px;
   background: #eef2ff;
-  color: var(--accent);
+  color: var(--icon-accent);
   display: flex;
   align-items: center;
   justify-content: center;

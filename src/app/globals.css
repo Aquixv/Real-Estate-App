@@ -36,10 +36,12 @@ textarea {
   --navbar-hover:#f8fafc;
   --cta-btn-accent:#1a1a1a;
   --cta-text-accent:#ffffff;
+  --icons-accent:black;
 }
 [data-theme="dark"] {
   color-scheme: dark;
   --cta-text-accent:black;
+  --icon-accent:black;
   --cta-btn-accent:#ffffeef6;
   --bg-page: #0b0f19;
   --bg-card: #111827;
