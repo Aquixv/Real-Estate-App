@@ -1,34 +1,19 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaBath, FaBed, FaCar, FaChair, FaLightbulb, FaRulerCombined, FaToilet,  } from "react-icons/fa";
+import { headers } from "next/headers";
+import { FaBath, FaBed, FaCar, FaChair, FaLightbulb, FaRulerCombined, FaToilet } from "react-icons/fa";
+import { FaHouse } from "react-icons/fa6";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import styles from "./propertyDetail.module.css";
 import PropertyActions from "./PropertyActions";
-import { FaHouse } from "react-icons/fa6";
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
 
 const LocationIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
     <circle cx="12" cy="10" r="3"></circle>
-  </svg>
-);
-
-const BedIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"></path>
-  </svg>
-);
-
-const BathIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"></path>
-    <line x1="10" y1="5" x2="8" y2="7"></line>
-    <line x1="2" y1="12" x2="22" y2="12"></line>
-    <line x1="7" y1="19" x2="7" y2="21"></line>
-    <line x1="17" y1="19" x2="17" y2="21"></line>
   </svg>
 );
 
@@ -42,32 +27,35 @@ interface PropertyDetailProps {
   params: Promise<{ id: string }>;
 }
 
-export default async function PropertyDetailPage({ params }: PropertyDetailProps) {
+async function PropertyDetailContent({ params }: PropertyDetailProps) {
   const { id } = await params;
 
   const property = await prisma.property.findUnique({ where: { id } });
   if (!property) {
     notFound();
   }
-const session = await auth.api.getSession({ headers: await headers() });
 
-const existingSave = session?.user
-  ? await prisma.savedProperty.findUnique({
-      where: {
-        userId_propertyId: {
-          userId: session.user.id,
-          propertyId: property.id,
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  const existingSave = session?.user
+    ? await prisma.savedProperty.findUnique({
+        where: {
+          userId_propertyId: {
+            userId: session.user.id,
+            propertyId: property.id,
+          },
         },
-      },
-    })
-  : null;
+      })
+    : null;
+
   const formatPrice = (price: number) => `₦${price.toLocaleString()}`;
   const whatsappUrl = `https://wa.me/${property.agentPhone}?text=${encodeURIComponent(
     `Hi ${property.agentName}, I'm interested in your listing: ${property.title} (${formatPrice(property.price)}). Is it still available?`
   )}`;
-const isLand = property.type === "Land";
+  const isLand = property.type === "Land";
+
   return (
-    <main className={styles.pageWrapper}>
+    <>
       {/* Breadcrumb / Back Link */}
       <div className={styles.topNav}>
         <Link href="/properties" className={styles.backLink}>
@@ -99,7 +87,7 @@ const isLand = property.type === "Land";
           </p>
           <PropertyActions propertyId={property.id} initialSaved={Boolean(existingSave)} />
         </div>
-       
+
         <div className={styles.headerRight}>
           <span className={styles.priceLabel}>Price</span>
           <p className={styles.price}>{formatPrice(property.price)}</p>
@@ -119,88 +107,87 @@ const isLand = property.type === "Land";
 
       {/* 2-Column Details + Sticky Agent Card */}
       <div className={styles.contentGrid}>
-        
         {/* Left Column: Specs & Description */}
         <section className={styles.detailsColumn}>
           <div className={styles.specsGrid}>
-  {!isLand && (
-    <>
-      <div className={styles.specCard}>
-        <div className={styles.specIcon}><FaBed /></div>
-        <div>
-          <strong className={styles.specValue}>{property.beds}</strong>
-          <span className={styles.specLabel}>Bedrooms</span>
-        </div>
-      </div>
+            {!isLand && (
+              <>
+                <div className={styles.specCard}>
+                  <div className={styles.specIcon}><FaBed /></div>
+                  <div>
+                    <strong className={styles.specValue}>{property.beds}</strong>
+                    <span className={styles.specLabel}>Bedrooms</span>
+                  </div>
+                </div>
 
-      <div className={styles.specCard}>
-        <div className={styles.specIcon}><FaBath /></div>
-        <div>
-          <strong className={styles.specValue}>{property.baths}</strong>
-          <span className={styles.specLabel}>Bathrooms</span>
-        </div>
-      </div>
+                <div className={styles.specCard}>
+                  <div className={styles.specIcon}><FaBath /></div>
+                  <div>
+                    <strong className={styles.specValue}>{property.baths}</strong>
+                    <span className={styles.specLabel}>Bathrooms</span>
+                  </div>
+                </div>
 
-      <div className={styles.specCard}>
-        <div className={styles.specIcon}><FaToilet /></div>
-        <div>
-          <strong className={styles.specValue}>{property.toilets}</strong>
-          <span className={styles.specLabel}>Toilets</span>
-        </div>
-      </div>
-    </>
-  )}
+                <div className={styles.specCard}>
+                  <div className={styles.specIcon}><FaToilet /></div>
+                  <div>
+                    <strong className={styles.specValue}>{property.toilets}</strong>
+                    <span className={styles.specLabel}>Toilets</span>
+                  </div>
+                </div>
+              </>
+            )}
 
-  <div className={styles.specCard}>
-    <div className={styles.specIcon}><FaHouse /></div>
-    <div>
-      <strong className={styles.specValue}>{property.type}</strong>
-      <span className={styles.specLabel}>Property type</span>
-    </div>
-  </div>
+            <div className={styles.specCard}>
+              <div className={styles.specIcon}><FaHouse /></div>
+              <div>
+                <strong className={styles.specValue}>{property.type}</strong>
+                <span className={styles.specLabel}>Property type</span>
+              </div>
+            </div>
 
-  {isLand && property.plotSize && (
-    <div className={styles.specCard}>
-      <div className={styles.specIcon}><FaRulerCombined/></div>
-      <div>
-        <strong className={styles.specValue}>{property.plotSize}</strong>
-        <span className={styles.specLabel}>Plot size</span>
-      </div>
-    </div>
-  )}
+            {isLand && property.plotSize && (
+              <div className={styles.specCard}>
+                <div className={styles.specIcon}><FaRulerCombined /></div>
+                <div>
+                  <strong className={styles.specValue}>{property.plotSize}</strong>
+                  <span className={styles.specLabel}>Plot size</span>
+                </div>
+              </div>
+            )}
 
-  {!isLand && (
-    <>
-      <div className={styles.specCard}>
-        <div className={styles.specIcon}><FaChair /></div>
-        <div>
-          <strong className={styles.specValue}>{property.furnishing}</strong>
-          <span className={styles.specLabel}>Furnishing</span>
-        </div>
-      </div>
+            {!isLand && (
+              <>
+                <div className={styles.specCard}>
+                  <div className={styles.specIcon}><FaChair /></div>
+                  <div>
+                    <strong className={styles.specValue}>{property.furnishing}</strong>
+                    <span className={styles.specLabel}>Furnishing</span>
+                  </div>
+                </div>
 
-      {property.powerSupply && (
-        <div className={styles.specCard}>
-          <div className={styles.specIcon}><FaLightbulb /></div>
-          <div>
-            <strong className={styles.specValue}>{property.powerSupply}</strong>
-            <span className={styles.specLabel}>Power Supply</span>
+                {property.powerSupply && (
+                  <div className={styles.specCard}>
+                    <div className={styles.specIcon}><FaLightbulb /></div>
+                    <div>
+                      <strong className={styles.specValue}>{property.powerSupply}</strong>
+                      <span className={styles.specLabel}>Power Supply</span>
+                    </div>
+                  </div>
+                )}
+
+                <div className={styles.specCard}>
+                  <div className={styles.specIcon}><FaCar /></div>
+                  <div>
+                    <strong className={styles.specValue}>
+                      {property.parking} {property.parking === 1 ? "space" : "spaces"}
+                    </strong>
+                    <span className={styles.specLabel}>Parking</span>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
-        </div>
-      )}
-
-      <div className={styles.specCard}>
-        <div className={styles.specIcon}><FaCar /></div>
-        <div>
-          <strong className={styles.specValue}>
-            {property.parking} {property.parking === 1 ? "space" : "spaces"}
-          </strong>
-          <span className={styles.specLabel}>Parking</span>
-        </div>
-      </div>
-    </>
-  )}
-</div>
 
           <div className={styles.sectionBlock}>
             <h2 className={styles.sectionTitle}>Property Description</h2>
@@ -211,9 +198,9 @@ const isLand = property.type === "Land";
             <h2 className={styles.sectionTitle}>Overview</h2>
             <div className={styles.overviewList}>
               <div className={styles.overviewRow}>
-  <span>Reference ID</span>
-  <strong>#{property.id.slice(-8).toUpperCase()}</strong>
-</div>
+                <span>Reference ID</span>
+                <strong>#{property.id.slice(-8).toUpperCase()}</strong>
+              </div>
               <div className={styles.overviewRow}>
                 <span>State</span>
                 <strong>{property.state}</strong>
@@ -241,11 +228,11 @@ const isLand = property.type === "Land";
 
             <div className={styles.ctaStack}>
               <Link
-  href={`/properties?agent=${encodeURIComponent(property.agentName)}`}
-  className={styles.sellerLink}
->
-  View all properties by this Agent
-</Link>
+                href={`/properties?agent=${encodeURIComponent(property.agentName)}`}
+                className={styles.sellerLink}
+              >
+                View all properties by this Agent
+              </Link>
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -269,8 +256,23 @@ const isLand = property.type === "Land";
             </ul>
           </div>
         </aside>
-
       </div>
+    </>
+  );
+}
+
+export default function PropertyDetailPage({ params }: PropertyDetailProps) {
+  return (
+    <main className={styles.pageWrapper}>
+      <Suspense
+        fallback={
+          <div style={{ padding: "4rem 2rem", textAlign: "center" }}>
+            Loading property details...
+          </div>
+        }
+      >
+        <PropertyDetailContent params={params} />
+      </Suspense>
     </main>
   );
 }
