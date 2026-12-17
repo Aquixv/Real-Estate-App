@@ -146,6 +146,15 @@ export default function PropertiesClient({
     };
   }, [isFilterOpen]);
 
+  const agentOptions = useMemo(() => {
+  const unique = Array.from(new Set(initialProperties.map((p) => p.agentName))).sort();
+  return [
+    { label: "All agents", value: "All" },
+    ...unique.map((name) => ({ label: name, value: name })),
+  ];
+}, [initialProperties]);
+
+
   const clearFilters = () => {
     setSearchState("All");
     setCategory("All");
@@ -218,9 +227,23 @@ export default function PropertiesClient({
         <section className={styles.listingsColumn}>
           <div className={styles.resultsBar}>
             <span className={styles.resultsCount}>
-              Showing <strong>{filteredProperties.length}</strong>{" "}
-              {filteredProperties.length === 1 ? "property" : "properties"}
-            </span>
+  Showing <strong>{filteredProperties.length}</strong>{" "}
+  {filteredProperties.length === 1 ? "property" : "properties"}
+  {agent !== "All" && (
+    <>
+      {" "}from <strong>{agent}</strong>
+      <button
+        type="button"
+        onClick={() => setAgent("All")}
+        className={styles.clearLink}
+        style={{ marginLeft: "0.5rem" }}
+      >
+        (Clear)
+      </button>
+    </>
+  )}
+</span>
+
 
             <div className={styles.resultsControls}>
               <button
@@ -424,6 +447,15 @@ export default function PropertiesClient({
 
             <div className={styles.filterGroup}>
               <label>Bedrooms</label>
+              <div className={styles.filterGroup}>
+  <label>Agent</label>
+  <CustomSelect
+    options={agentOptions}
+    value={agent}
+    onChange={setAgent}
+  />
+</div>
+
               <CustomSelect
                 options={BED_OPTIONS}
                 value={minBeds}

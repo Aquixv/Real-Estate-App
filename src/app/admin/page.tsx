@@ -14,6 +14,7 @@ import {
 import styles from "../dashboard/dashboard.module.css";
 import CustomSelect from "@/components/CustomSelect";
 import ConfirmDeleteButton from "@/components/DeleteButton";
+import { getCurrentUser } from "@/lib/current-user";
 const ROLE_OPTIONS = [
   { label: "USER", value: "USER" },
   { label: "AGENT", value: "AGENT" },
@@ -21,9 +22,9 @@ const ROLE_OPTIONS = [
 ];
 
 async function AdminModerationContent() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session?.user) redirect("/sign-in");
-  if (session.user.role !== "ADMIN") redirect("/dashboard");
+  const user = await getCurrentUser();
+  if (!user) redirect("/sign-in");
+  if (user.role !== "ADMIN") redirect("/dashboard");
 
   const [applications, reports, users] = await Promise.all([
     prisma.agentApplication.findMany({

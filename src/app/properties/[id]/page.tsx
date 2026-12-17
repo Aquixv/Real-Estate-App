@@ -227,12 +227,6 @@ async function PropertyDetailContent({ params }: PropertyDetailProps) {
             </p>
 
             <div className={styles.ctaStack}>
-              <Link
-                href={`/properties?agent=${encodeURIComponent(property.agentName)}`}
-                className={styles.sellerLink}
-              >
-                View all properties by this Agent
-              </Link>
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -245,6 +239,12 @@ async function PropertyDetailContent({ params }: PropertyDetailProps) {
                 Call Agent (+{property.agentPhone})
               </a>
             </div>
+            <Link
+                href={`/properties?agent=${encodeURIComponent(property.agentName)}`}
+                className={styles.sellerLink}
+              >
+                View all properties by this Agent
+              </Link>
           </div>
 
           <div className={styles.safetyCard}>
