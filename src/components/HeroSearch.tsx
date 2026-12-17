@@ -3,29 +3,18 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import CustomSelect from "./CustomSelect";
+import {
+  STATE_OPTIONS,
+  TYPE_OPTIONS,
+  MAX_PRICE_OPTIONS,
+} from "@/lib/constants";
 import styles from "./HeroSearch.module.css";
-
-const MAX_PRICE_OPTIONS = [
-  { label: "Any price", value: "All" },
-  { label: "Up to ₦5M", value: "5000000" },
-  { label: "Up to ₦20M", value: "20000000" },
-  { label: "Up to ₦200M", value: "200000000" },
-  { label: "Up to ₦500M", value: "500000000" },
-];
-
-const TYPE_OPTIONS = [
-  { label: "Any type", value: "All" },
-  { label: "Flat / Apartment", value: "Flat / Apartment" },
-  { label: "House", value: "House" },
-  { label: "Land", value: "Land" },
-  { label: "Commercial", value: "Commercial" },
-];
 
 export default function HeroSearch() {
   const router = useRouter();
 
   const [activeTab, setActiveTab] = useState<"For Sale" | "For Rent">("For Sale");
-  const [location, setLocation] = useState("");
+  const [selectedState, setSelectedState] = useState("All");
   const [propertyType, setPropertyType] = useState("All");
   const [maxPrice, setMaxPrice] = useState("All");
 
@@ -35,11 +24,8 @@ export default function HeroSearch() {
     const params = new URLSearchParams();
     params.set("category", activeTab);
 
-    const trimmedLocation = location.trim();
-    if (trimmedLocation) {
-      const formattedState =
-        trimmedLocation.charAt(0).toUpperCase() + trimmedLocation.slice(1).toLowerCase();
-      params.set("state", formattedState);
+    if (selectedState !== "All") {
+      params.set("state", selectedState);
     }
 
     if (propertyType !== "All") {
@@ -74,13 +60,12 @@ export default function HeroSearch() {
 
       <form className={styles.searchForm} onSubmit={handleSearch}>
         <div className={styles.inputGroup}>
-          <label className={styles.label}>Location</label>
-          <input
-            type="text"
-            placeholder="e.g. Lagos, Abuja"
-            className={styles.input}
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
+          <label className={styles.label}>State</label>
+          <CustomSelect
+            variant="hero"
+            options={STATE_OPTIONS}
+            value={selectedState}
+            onChange={setSelectedState}
           />
         </div>
 
