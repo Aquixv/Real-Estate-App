@@ -13,7 +13,7 @@ import {
 } from "./actions";
 import styles from "../dashboard/dashboard.module.css";
 import CustomSelect from "@/components/CustomSelect";
-
+import ConfirmDeleteButton from "@/components/DeleteButton";
 const ROLE_OPTIONS = [
   { label: "USER", value: "USER" },
   { label: "AGENT", value: "AGENT" },
@@ -148,9 +148,7 @@ async function AdminModerationContent() {
                     </button>
                   </form>
                   <form action={deleteReportedProperty.bind(null, report.propertyId)}>
-                    <button type="submit" className={styles.dangerBtn}>
-                      Delete Property
-                    </button>
+                    <ConfirmDeleteButton className={styles.dangerBtn} label="Delete Property"/>
                   </form>
                 </div>
               </div>

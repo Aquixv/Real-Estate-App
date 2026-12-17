@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { deleteProperty } from "./actions";
 import FavoriteButton from "@/components/FavoriteButton";
 import styles from "./dashboard.module.css";
+import ConfirmDeleteButton from "@/components/DeleteButton";
 
 const LocationIcon = () => (
   <svg
@@ -131,9 +132,7 @@ async function DashboardContent() {
                           View live
                         </Link>
                         <form action={handleDelete}>
-                          <button type="submit" className={styles.removeBtn}>
-                            Delete
-                          </button>
+                          <ConfirmDeleteButton className={styles.removeBtn} label="Delete"/>
                         </form>
                       </div>
                     </div>
