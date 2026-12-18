@@ -9,7 +9,7 @@ import { deleteProperty } from "./actions";
 import FavoriteButton from "@/components/FavoriteButton";
 import styles from "./dashboard.module.css";
 import ConfirmDeleteButton from "@/components/DeleteButton";
-
+import { getCurrentUser } from "@/lib/current-user";
 const LocationIcon = () => (
   <svg
     width="14"
@@ -27,15 +27,12 @@ const LocationIcon = () => (
 );
 
 async function DashboardContent() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const user = await getCurrentUser();
 
-  if (!session?.user) {
+  if (!user) {
     redirect("/sign-in");
   }
 
-  const user = session.user;
   const isAgent = user.role === "AGENT" || user.role === "ADMIN";
 
   const [savedRows, myListings] = await Promise.all([
@@ -83,7 +80,7 @@ async function DashboardContent() {
         <section className={styles.section} style={{ marginBottom: "4rem" }}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              My Listings ({myListings.length})
+              My Listings ( {myListings.length} )
             </h2>
             <Link href="/dashboard/new" className={styles.link}>
               Add new
@@ -147,7 +144,7 @@ async function DashboardContent() {
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>
-            Saved Properties ({savedRows.length})
+            Saved Properties ( {savedRows.length} )
           </h2>
           <Link href="/properties" className={styles.link}>
             Browse more

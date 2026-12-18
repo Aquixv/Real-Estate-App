@@ -6,17 +6,16 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { becomeAgent } from "./actions";
 import styles from "../auth.module.css";
+import { getCurrentUser } from "@/lib/current-user";
 
 async function BecomeAgentContent() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const user = await getCurrentUser();
 
-  if (!session?.user) {
+  if (!user) {
     redirect("/sign-in");
   }
 
-  const isAgent = session.user.role === "AGENT" || session.user.role === "ADMIN";
+  const isAgent = user.role === "AGENT" || user.role === "ADMIN";
 
   if (isAgent) {
     return (
@@ -24,8 +23,8 @@ async function BecomeAgentContent() {
         <div className={styles.header}>
           <h1 className={styles.title}>You&apos;re an Agent</h1>
           <p className={styles.subtitle}>
-            Your account ({session.user.name}) is active with the{" "}
-            <strong>{session.user.role}</strong> role.
+            Your account ({user.name}) is active with the{" "}
+            <strong>{user.role}</strong> role.
           </p>
         </div>
         <Link
@@ -40,7 +39,7 @@ async function BecomeAgentContent() {
   }
 
   const existingApp = await prisma.agentApplication.findUnique({
-    where: { userId: session.user.id },
+    where: { userId: user.id },
   });
 
   if (existingApp?.status === "PENDING") {
@@ -80,7 +79,7 @@ async function BecomeAgentContent() {
             name="agencyName"
             type="text"
             required
-            defaultValue={session.user.name}
+            defaultValue={user.name}
             placeholder="e.g. Prime Crest Realty"
           />
         </div>

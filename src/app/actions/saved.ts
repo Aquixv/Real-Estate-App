@@ -4,18 +4,17 @@ import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/current-user";
 
 export async function toggleSaveProperty(propertyId: string) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const user = await getCurrentUser();
 
-  if (!session?.user) {
+  if (!user) {
     return { saved: false, requiresAuth: true };
   }
 
   const key = {
-    userId: session.user.id,
+    userId: user.id,
     propertyId,
   };
 

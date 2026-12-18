@@ -6,26 +6,24 @@ import { auth } from "@/lib/auth";
 import { createProperty } from "../actions";
 import styles from "../dashboard.module.css";
 import CustomSelect from "@/components/CustomSelect";
-
+import { getCurrentUser } from "@/lib/current-user";
 const STATES = ["Lagos", "Abuja", "Rivers", "Oyo", "Ogun", "Enugu"];
 
 async function NewPropertyForm() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const user = await getCurrentUser();
 
-  if (!session?.user) {
+  if (!user) {
     redirect("/sign-in");
   }
 
-  if (session.user.role !== "AGENT" && session.user.role !== "ADMIN") {
+  if (user.role !== "AGENT" && user.role !== "ADMIN") {
     redirect("/become-agent");
   }
 
   return (
     <>
       <p className={styles.subtitle} style={{ marginBottom: "1.5rem" }}>
-        Your listing will go live immediately under {session.user.name}.
+        Your listing will go live immediately under {user.name}.
       </p>
 
       <form action={createProperty} className={styles.formCard}>

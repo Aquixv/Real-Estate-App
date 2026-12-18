@@ -5,19 +5,17 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-
+import { getCurrentUser } from "@/lib/current-user";
 export async function createProperty(formData: FormData) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const user = await getCurrentUser();
 
-  if (!session?.user) {
+  if (!user) {
     redirect("/sign-in");
   }
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-  });
+  // const user = await prisma.user.findUnique({
+  //   where: { id:user.id },
+  // });
 
   if (!user || (user.role !== "AGENT" && user.role !== "ADMIN")) {
     redirect("/become-agent");
@@ -71,11 +69,9 @@ export async function createProperty(formData: FormData) {
 }
 
 export async function deleteProperty(propertyId: string) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const user = await getCurrentUser();
 
-  if (!session?.user) {
+  if (!user) {
     redirect("/sign-in");
   }
 
@@ -85,8 +81,8 @@ export async function deleteProperty(propertyId: string) {
 
   if (!property) return;
 
-  const isOwner = property.userId === session.user.id;
-  const isAdmin = session.user.role === "ADMIN";
+  const isOwner = property.userId === user?.id;
+  const isAdmin = user?.role === "ADMIN";
 
   if (!isOwner && !isAdmin) {
     throw new Error("Unauthorized");
