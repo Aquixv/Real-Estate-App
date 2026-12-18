@@ -232,17 +232,10 @@ export default function PropertiesClient({
   {agent !== "All" && (
     <>
       {" "}from <strong>{agent}</strong>
-      <button
-        type="button"
-        onClick={() => setAgent("All")}
-        className={styles.clearLink}
-        style={{ marginLeft: "0.5rem" }}
-      >
-        (Clear)
-      </button>
     </>
   )}
 </span>
+
 
 
             <div className={styles.resultsControls}>
@@ -445,24 +438,24 @@ export default function PropertiesClient({
               />
             </div>
 
-            <div className={styles.filterGroup}>
+                        <div className={styles.filterGroup}>
               <label>Bedrooms</label>
-              <div className={styles.filterGroup}>
-  <label>Agent</label>
-  <CustomSelect
-    options={agentOptions}
-    value={agent}
-    onChange={setAgent}
-  />
-</div>
-
               <CustomSelect
                 options={BED_OPTIONS}
                 value={minBeds}
                 onChange={setMinBeds}
               />
             </div>
-          </div>
+
+            <div className={styles.filterGroup}>
+              <label>Agent</label>
+              <CustomSelect
+                options={agentOptions}
+                value={agent}
+                onChange={setAgent}
+              />
+            </div>
+            </div>
 
           <div className={styles.mobileApplyBar}>
             <button
