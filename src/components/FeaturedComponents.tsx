@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Image from 'next/image';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
@@ -14,10 +15,11 @@ const HeartIcon = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="no
 const StarIcon = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>;
 
 export default async function FeaturedProperties() {
+  await connection()
   const listings = await prisma.property.findMany({
     where: { isPremium: true },
     orderBy: { createdAt: 'desc' },
-    take: 6, // Pulls all 6 seeded premium listings so the carousel actually scrolls
+    take: 8, // Pulls all 8 seeded premium listings so the carousel actually scrolls
   });
   const session = await auth.api.getSession({ headers: await headers() });
 const savedRows = session?.user
