@@ -71,10 +71,10 @@ const savedIds = new Set(savedRows.map((row) => row.propertyId));
             <div className={styles.cardBody}>
               <h3 className={styles.price}>₦{property.price.toLocaleString()}</h3>
               <p className={styles.type}>
-                {property.type}{property.category}
+                {property.type} {property.category}
               </p>
               <Link href={`/properties/${property.id}`} className={styles.propertyTitle} style={{ textDecoration: 'none' }}>
-                {/* {property.title} */}
+                {property.title}
               </Link>
               
               <div className={styles.location}>
