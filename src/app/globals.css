@@ -4,6 +4,17 @@
   margin: 0;
   padding: 0;
 }
+html,
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 button,
 input,
 select,
@@ -90,11 +101,11 @@ select option {
   background-color: #111827;
   color: #f9fafb;
 }
-.hideScrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;     /* Firefox */
+/* .hideScrollbar {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;     
 }
 
 .hideScrollbar::-webkit-scrollbar {
-  display: none;             /* Chrome, Safari, Opera */
-}
+  display: none;      
+} */
