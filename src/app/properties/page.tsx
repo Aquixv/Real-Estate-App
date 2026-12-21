@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
@@ -5,6 +6,7 @@ import { auth } from "@/lib/auth";
 import PropertiesClient from "./PropertyClient";
 
 async function PropertiesContent() {
+  await connection()
   const properties = await prisma.property.findMany({
     orderBy: [
       { isPremium: "desc" },
