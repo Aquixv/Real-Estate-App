@@ -90,3 +90,11 @@ select option {
   background-color: #111827;
   color: #f9fafb;
 }
+.hideScrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.hideScrollbar::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, Opera */
+}

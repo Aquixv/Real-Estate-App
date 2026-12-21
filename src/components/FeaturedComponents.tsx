@@ -75,9 +75,9 @@ const savedIds = new Set(savedRows.map((row) => row.propertyId));
               <p className={styles.type}>
                 {property.type} {property.category}
               </p>
-              <Link href={`/properties/${property.id}`} className={styles.propertyTitle} style={{ textDecoration: 'none' }}>
+              {/* <Link href={`/properties/${property.id}`} className={styles.propertyTitle} style={{ textDecoration: 'none' }}>
                 {property.title}
-              </Link>
+              </Link> */}
               
               <div className={styles.location}>
                 <LocationIcon />
