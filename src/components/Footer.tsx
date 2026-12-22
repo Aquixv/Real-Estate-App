@@ -38,7 +38,7 @@ const year = await getCachedYear()
           <h4 className={styles.heading}>Explore</h4>
           <ul className={styles.list}>
             <li><Link href="/agents">Estate agents</Link></li>
-            <li><Link href="/developers">Property developers</Link></li>
+            <li><Link href="/become-agent">Become an Agent</Link></li>
             {/* <li><Link href="/trends/price-index">Rent and house price index</Link></li>
             <li><Link href="/trends/demand-supply">Demand vs supply</Link></li> */}
           </ul>

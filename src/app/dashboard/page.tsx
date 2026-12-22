@@ -10,6 +10,7 @@ import FavoriteButton from "@/components/FavoriteButton";
 import styles from "./dashboard.module.css";
 import ConfirmDeleteButton from "@/components/DeleteButton";
 import { getCurrentUser } from "@/lib/current-user";
+import { savePhoneNumber } from "./actions";
 const LocationIcon = () => (
   <svg
     width="14"
@@ -193,6 +194,51 @@ async function DashboardContent() {
                 </div>
               </article>
             ))}
+            {isAgent && !user.phone && (
+  <section className={styles.section} style={{ marginTop: "3rem" }}>
+    <div
+      className={styles.formCard}
+      style={{ borderColor: "var(--accent)" }}
+    >
+      <h3 style={{ color: "var(--text-primary)", marginBottom: "0.35rem" }}>
+        Finish your seller setup
+      </h3>
+      <p
+        style={{
+          color: "var(--text-muted)",
+          fontSize: "0.9rem",
+          marginBottom: "1rem",
+        }}
+      >
+        Your account doesn&apos;t have a contact number yet. Add a WhatsApp /
+        phone number so buyers can reach you on listings you post.
+      </p>
+
+      <form
+        action={savePhoneNumber}
+        style={{
+          display: "flex",
+          gap: "0.75rem",
+          flexWrap: "wrap",
+          alignItems: "center",
+        }}
+      >
+        <div className={styles.field} style={{ flex: "1 1 220px" }}>
+          <input
+            name="phone"
+            type="tel"
+            required
+            placeholder="e.g. 08012345678"
+          />
+        </div>
+        <button type="submit" className={styles.primaryBtn}>
+          Save Number
+        </button>
+      </form>
+    </div>
+  </section>
+)}
+
           </div>
         )}
       </section>

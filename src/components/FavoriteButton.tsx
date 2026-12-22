@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toggleSaveProperty } from "@/app/actions/saved";
 import styles from "./FavoriteButton.module.css";
@@ -18,18 +18,34 @@ export default function FavoriteButton({
   const [isPending, startTransition] = useTransition();
   const [saved, setSaved] = useState(initialSaved);
 
+  // Keeps the heart in sync if the parent passes an updated prop after navigation
+  useEffect(() => {
+    setSaved(initialSaved);
+  }, [initialSaved]);
+
   const handleClick = (e: React.MouseEvent) => {
     // Prevents clicking the heart from opening the property link
     e.preventDefault();
     e.stopPropagation();
 
+    if (isPending) return;
+
+    const previousSaved = saved;
+    setSaved(!previousSaved);
+
     startTransition(async () => {
-      const result = await toggleSaveProperty(propertyId);
-      if (result.requiresAuth) {
-        router.push("/sign-in");
-        return;
+      try {
+        const result = await toggleSaveProperty(propertyId);
+        if (result.requiresAuth) {
+          setSaved(previousSaved);
+          router.push("/sign-in");
+          return;
+        }
+        setSaved(result.saved);
+      } catch {
+        // Revert if the server request fails
+        setSaved(previousSaved);
       }
-      setSaved(result.saved);
     });
   };
 

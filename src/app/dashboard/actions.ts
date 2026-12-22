@@ -96,3 +96,25 @@ export async function deleteProperty(propertyId: string) {
   revalidatePath("/properties");
   revalidatePath("/dashboard");
 }
+
+export async function savePhoneNumber(formData: FormData) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/sign-in");
+
+  const rawPhone = (formData.get("phone") as string)?.replace(/\D/g, "");
+  if (!rawPhone || rawPhone.length < 10) {
+    throw new Error("Please enter a valid phone number.");
+  }
+
+  const normalizedPhone = rawPhone.startsWith("0")
+    ? `234${rawPhone.slice(1)}`
+    : rawPhone;
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { phone: normalizedPhone },
+  });
+
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/new");
+}
