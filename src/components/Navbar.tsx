@@ -80,11 +80,12 @@ function AuthControls({
     if (isMobile) {
       return (
         <>
-          <Link href="/dashboard" onClick={onNavigate}>
-            <span style={{ fontSize: '0.95rem', fontWeight: 600, textAlign: 'center' }}>
-              {userName}
-            </span>
-          </Link>
+          <Link
+          href="/dashboard"
+          style={{textAlign:'center', fontSize: '0.9rem', fontWeight: 600, whiteSpace: 'nowrap', textDecoration: 'none', color: 'inherit' }}
+        >
+          {userName}
+        </Link>
           <button onClick={onSignOut} className={styles.ctaButton} type="button">
             Sign out
           </button>
