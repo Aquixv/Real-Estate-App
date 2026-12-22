@@ -80,7 +80,7 @@ async function DashboardContent() {
         <section className={styles.section} style={{ marginBottom: "4rem" }}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>
-              My Listings ( {myListings.length} )
+              My Listings
             </h2>
             <Link href="/dashboard/new" className={styles.link}>
               Add new
@@ -144,7 +144,7 @@ async function DashboardContent() {
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>
-            Saved Properties ( {savedRows.length} )
+            Liked Properties
           </h2>
           <Link href="/properties" className={styles.link}>
             Browse more
