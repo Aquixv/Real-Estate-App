@@ -8,6 +8,7 @@ import FavoriteButton from "@/components/FavoriteButton";
 import CustomSelect from "@/components/CustomSelect";
 import type { Property } from "@/generated/prisma/client";
 import styles from "./properties.module.css";
+import PropertyCardMedia from "@/components/PropertyCardMedia";
 
 const NIGERIAN_STATES = ["Lagos", "Abuja", "Rivers", "Oyo", "Ogun", "Enugu"];
 
@@ -275,28 +276,22 @@ export default function PropertiesClient({
 
                 return (
                   <article key={prop.id} className={styles.card}>
-                    <Link href={`/properties/${prop.id}`} className={styles.cardImageWrapper}>
-                      <FavoriteButton
-                        propertyId={prop.id}
-                        initialSaved={initialSavedIds.includes(prop.id)}
-                      />
-                      <Image
-                        src={prop.image}
-                        alt={prop.title}
-                        fill
-                        className={styles.cardImage}
-                      />
-                      {prop.isPremium && (
-                        <span
-                          className={styles.premiumBadge}
-                          style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
-                        >
-                          <StarIcon /> Premium
-                        </span>
-                      )}
-                    </Link>
+  <PropertyCardMedia
+    href={`/properties/${prop.id}`}
+    src={prop.image}
+    alt={prop.title}
+    sizes="(max-width: 768px) 100vw, 320px"
+    className={styles.cardImageWrapper}
+    imageClassName={styles.cardImage}
+    action={
+      <FavoriteButton
+        propertyId={prop.id}
+        initialSaved={initialSavedIds.includes(prop.id)}
+      />
+    }
+  />
 
-                    <div className={styles.cardContent}>
+<div className={styles.cardContent}>
                       <div>
                         <div className={styles.priceRow}>
                           <h2 className={styles.price}>{formatPrice(prop.price)}</h2>
@@ -362,7 +357,7 @@ export default function PropertiesClient({
                         </div>
                       </div>
                     </div>
-                  </article>
+</article>
                 );
               })}
             </div>

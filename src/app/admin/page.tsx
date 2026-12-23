@@ -47,7 +47,7 @@ async function AdminModerationContent() {
       {/* 1. Pending Agent Applications */}
       <section className={styles.section} style={{ marginBottom: "3.5rem" }}>
         <h2 className={styles.sectionTitle} style={{ marginBottom: "1rem" }}>
-          Pending Agent Applications ({applications.length})
+          Pending Agent Applications
         </h2>
 
         {applications.length === 0 ? (
@@ -100,7 +100,7 @@ async function AdminModerationContent() {
       {/* 2. Open Property Reports */}
       <section className={styles.section} style={{ marginBottom: "3.5rem" }}>
         <h2 className={styles.sectionTitle} style={{ marginBottom: "1rem" }}>
-          Reported Properties ({reports.length})
+          Reported Properties
         </h2>
 
         {reports.length === 0 ? (
@@ -161,7 +161,7 @@ async function AdminModerationContent() {
       {/* 3. User Management */}
       <section className={styles.section}>
         <h2 className={styles.sectionTitle} style={{ marginBottom: "1rem" }}>
-          All Users ({users.length})
+          All Users 
         </h2>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>

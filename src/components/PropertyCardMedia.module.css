@@ -1,0 +1,14 @@
+.wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.imageLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.image {
+  object-fit: cover;
+}

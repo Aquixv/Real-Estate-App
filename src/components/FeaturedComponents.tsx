@@ -6,6 +6,7 @@ import styles from './FeaturedComponents.module.css';
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import FavoriteButton from "@/components/FavoriteButton";
+import PropertyCardMedia from "./PropertyCardMedia";
 
 // Simple SVG Icons to avoid dependency issues
 const LocationIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>;
@@ -44,63 +45,71 @@ const savedIds = new Set(savedRows.map((row) => row.propertyId));
         </Link>
       </div>
 
-      <div className={styles.carousel}>
-        {listings.map((property) => (
-          <div key={property.id} className={styles.card}>
-            
-            {/* Image & Badges Wrapper */}
-            <div className={styles.imageWrapper}>
-              <Link href={`/properties/${property.id}`}>
-                <Image 
-                  src={property.image} 
-                  alt={property.title}
-                  fill
-                  className={styles.image}
-                />
-              </Link>
-              {property.isPremium && (
-                <div className={styles.premiumBadge}>
-                  <StarIcon /> Premium
-                </div>
-              )}
-              <FavoriteButton
-  propertyId={property.id}
-  initialSaved={savedIds.has(property.id)}
-/>
-            </div>
+<div className={styles.carousel}>
+  {listings.map((property) => (
+    <article key={property.id} className={styles.card}>
+      <PropertyCardMedia
+        href={`/properties/${property.id}`}
+        src={property.image}
+        alt={property.title}
+        sizes="(max-width: 900px) 85vw, 33vw"
+        className={styles.imageWrapper}
+        imageClassName={styles.image}
+        badge={
+          property.isPremium ? (
+            <span className={styles.premiumBadge}>
+              <StarIcon /> Premium
+            </span>
+          ) : null
+        }
+        action={
+          <FavoriteButton
+            propertyId={property.id}
+            initialSaved={savedIds.has(property.id)}
+          />
+        }
+      />
 
-            {/* Card Content */}
-            <div className={styles.cardBody}>
-              <h3 className={styles.price}>₦{property.price.toLocaleString()}</h3>
-              <p className={styles.type}>
-                {property.type} {property.category}
-              </p>
-              {/* <Link href={`/properties/${property.id}`} className={styles.propertyTitle} style={{ textDecoration: 'none' }}>
-                {property.title}
-              </Link> */}
-              
-              <div className={styles.location}>
-                <LocationIcon />
-                <span>{property.location}</span>
+      <div className={styles.cardBody}>
+        <p className={styles.price}>₦{property.price.toLocaleString()}</p>
+        <p className={styles.type}>
+          {property.type} {property.category}
+        </p>
+
+        {/* Remove this <Link> if you want prod's title-free card */}
+        <Link
+          href={`/properties/${property.id}`}
+          className={styles.propertyTitle}
+        >
+          {property.title}
+        </Link>
+
+        <div className={styles.location}>
+          <LocationIcon />
+          <span>{property.location}</span>
+        </div>
+
+        {(property.beds > 0 || property.baths > 0) && (
+          <div className={styles.specs}>
+            {property.beds > 0 && (
+              <div className={styles.specItem}>
+                <BedIcon /> {property.beds}{" "}
+                {property.beds === 1 ? "bed" : "beds"}
               </div>
-
-              <div className={styles.specs}>
-                {property.beds > 0 && (
-                  <div className={styles.specItem}>
-                    <BedIcon /> {property.beds} beds
-                  </div>
-                )}
-                {property.baths > 0 && (
-                  <div className={styles.specItem}>
-                    <BathIcon />{property.baths} {property.baths === 1 ? "bath" : "baths"}
-                  </div>
-                )}
+            )}
+            {property.baths > 0 && (
+              <div className={styles.specItem}>
+                <BathIcon /> {property.baths}{" "}
+                {property.baths === 1 ? "bath" : "baths"}
               </div>
-            </div>
-
+            )}
           </div>
-        ))}
+        )}
       </div>
+    </article>
+  ))}
+</div>
+
     </section>
   );
 }

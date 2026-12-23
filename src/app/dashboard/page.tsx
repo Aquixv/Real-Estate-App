@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { deleteProperty, savePhoneNumber } from "./actions";
 import styles from "./dashboard.module.css";
 import ConfirmDeleteButton from "@/components/DeleteButton";
+import PropertyCardMedia from "@/components/PropertyCardMedia";
 import { getCurrentUser } from "@/lib/current-user";
 import SavedPropertiesSection from "./SavedPropertiesSection";
 
@@ -104,15 +104,19 @@ async function DashboardContent() {
 
                 return (
                   <article key={property.id} className={styles.card}>
-                    <Link href={`/properties/${property.id}`} className={styles.imageWrapper}>
-                      <Image
-                        src={property.image}
-                        alt={property.title}
-                        fill
-                        className={styles.image}
-                      />
-                      <span className={styles.categoryTag}>{property.category}</span>
-                    </Link>
+                    <PropertyCardMedia
+                      href={`/properties/${property.id}`}
+                      src={property.image}
+                      alt={property.title}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className={styles.imageWrapper}
+                      imageClassName={styles.image}
+                      badge={
+                        <span className={styles.categoryTag}>
+                          {property.category}
+                        </span>
+                      }
+                    />
 
                     <div className={styles.cardBody}>
                       <p className={styles.price}>₦{property.price.toLocaleString()}</p>

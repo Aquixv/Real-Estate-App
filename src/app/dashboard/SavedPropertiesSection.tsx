@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import FavoriteButton from "@/components/FavoriteButton";
+import PropertyCardMedia from "@/components/PropertyCardMedia";
 import type { Property } from "@/generated/prisma/client";
 import styles from "./dashboard.module.css";
 
@@ -78,23 +78,26 @@ export default function SavedPropertiesSection({
         <div className={styles.grid}>
           {visibleProperties.map((property) => (
             <article key={property.id} className={styles.card}>
-              <Link
+              <PropertyCardMedia
                 href={`/properties/${property.id}`}
+                src={property.image}
+                alt={property.title}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className={styles.imageWrapper}
-              >
-                <Image
-                  src={property.image}
-                  alt={property.title}
-                  fill
-                  className={styles.image}
-                />
-                <span className={styles.categoryTag}>{property.category}</span>
-                <FavoriteButton
-                  propertyId={property.id}
-                  initialSaved={true}
-                  onToggle={handleToggle}
-                />
-              </Link>
+                imageClassName={styles.image}
+                badge={
+                  <span className={styles.categoryTag}>
+                    {property.category}
+                  </span>
+                }
+                action={
+                  <FavoriteButton
+                    propertyId={property.id}
+                    initialSaved={true}
+                    onToggle={handleToggle}
+                  />
+                }
+              />
 
               <div className={styles.cardBody}>
                 <p className={styles.price}>
