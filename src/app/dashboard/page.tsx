@@ -1,17 +1,15 @@
 import { Suspense } from "react";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { deleteProperty } from "./actions";
-import FavoriteButton from "@/components/FavoriteButton";
+import { deleteProperty, savePhoneNumber } from "./actions";
 import styles from "./dashboard.module.css";
 import ConfirmDeleteButton from "@/components/DeleteButton";
 import { getCurrentUser } from "@/lib/current-user";
-import { savePhoneNumber } from "./actions";
-const LocationIcon = () => (
+import SavedPropertiesSection from "./SavedPropertiesSection";
+
+export const LocationIcon = () => (
   <svg
     width="14"
     height="14"
@@ -80,9 +78,7 @@ async function DashboardContent() {
       {isAgent && (
         <section className={styles.section} style={{ marginBottom: "4rem" }}>
           <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>
-              My Listings
-            </h2>
+            <h2 className={styles.sectionTitle}>My Listings</h2>
             <Link href="/dashboard/new" className={styles.link}>
               Add new
             </Link>
@@ -91,7 +87,9 @@ async function DashboardContent() {
           {myListings.length === 0 ? (
             <div className={styles.emptyState}>
               <h3>You haven&apos;t posted any properties yet</h3>
-              <p>Publish your first listing to start receiving direct WhatsApp &amp; call leads.</p>
+              <p>
+                Publish your first listing to start receiving direct WhatsApp &amp; call leads.
+              </p>
               <Link href="/dashboard/new" className={styles.secondaryBtn}>
                 Post a Property
               </Link>
@@ -130,7 +128,7 @@ async function DashboardContent() {
                           View live
                         </Link>
                         <form action={handleDelete}>
-                          <ConfirmDeleteButton className={styles.removeBtn} label="Delete"/>
+                          <ConfirmDeleteButton className={styles.removeBtn} label="Delete" />
                         </form>
                       </div>
                     </div>
@@ -142,106 +140,51 @@ async function DashboardContent() {
         </section>
       )}
 
-      <section className={styles.section}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>
-            Liked Properties
-          </h2>
-          <Link href="/properties" className={styles.link}>
-            Browse more
-          </Link>
-        </div>
+      <SavedPropertiesSection
+        initialProperties={savedRows.map((row) => row.property)}
+      />
 
-        {savedRows.length === 0 ? (
-          <div className={styles.emptyState}>
-            <h3>No saved properties yet</h3>
-            <p>
-              Tap the Save button on any listing to keep track of it here.
+      {isAgent && !user.phone && (
+        <section className={styles.section} style={{ marginTop: "3rem" }}>
+          <div className={styles.formCard} style={{ borderColor: "var(--accent)" }}>
+            <h3 style={{ color: "var(--text-primary)", marginBottom: "0.35rem" }}>
+              Finish your seller setup
+            </h3>
+            <p
+              style={{
+                color: "var(--text-muted)",
+                fontSize: "0.9rem",
+                marginBottom: "1rem",
+              }}
+            >
+              Your account doesn&apos;t have a contact number yet. Add a WhatsApp /
+              phone number so buyers can reach you on listings you post.
             </p>
-            <Link href="/properties" className={styles.secondaryBtn}>
-              Explore Listings
-            </Link>
+
+            <form
+              action={savePhoneNumber}
+              style={{
+                display: "flex",
+                gap: "0.75rem",
+                flexWrap: "wrap",
+                alignItems: "center",
+              }}
+            >
+              <div className={styles.field} style={{ flex: "1 1 220px" }}>
+                <input
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="e.g. 08012345678"
+                />
+              </div>
+              <button type="submit" className={styles.primaryBtn}>
+                Save Number
+              </button>
+            </form>
           </div>
-        ) : (
-          <div className={styles.grid}>
-            {savedRows.map(({ property }) => (
-              <article key={property.id} className={styles.card}>
-                <Link href={`/properties/${property.id}`} className={styles.imageWrapper}>
-                  <FavoriteButton propertyId={property.id} initialSaved={true} />
-                  <Image
-                    src={property.image}
-                    alt={property.title}
-                    fill
-                    className={styles.image}
-                  />
-                  <span className={styles.categoryTag}>{property.category}</span>
-                </Link>
-
-                <div className={styles.cardBody}>
-                  <p className={styles.price}>₦{property.price.toLocaleString()}</p>
-                  <Link href={`/properties/${property.id}`} className={styles.cardTitle}>
-                    {property.title}
-                  </Link>
-                  <p className={styles.location}>
-                    <LocationIcon /> {property.location}
-                  </p>
-
-                  <div className={styles.cardFooter}>
-                    <Link href={`/properties/${property.id}`} className={styles.viewLink}>
-                      View details
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-            {isAgent && !user.phone && (
-  <section className={styles.section} style={{ marginTop: "3rem" }}>
-    <div
-      className={styles.formCard}
-      style={{ borderColor: "var(--accent)" }}
-    >
-      <h3 style={{ color: "var(--text-primary)", marginBottom: "0.35rem" }}>
-        Finish your seller setup
-      </h3>
-      <p
-        style={{
-          color: "var(--text-muted)",
-          fontSize: "0.9rem",
-          marginBottom: "1rem",
-        }}
-      >
-        Your account doesn&apos;t have a contact number yet. Add a WhatsApp /
-        phone number so buyers can reach you on listings you post.
-      </p>
-
-      <form
-        action={savePhoneNumber}
-        style={{
-          display: "flex",
-          gap: "0.75rem",
-          flexWrap: "wrap",
-          alignItems: "center",
-        }}
-      >
-        <div className={styles.field} style={{ flex: "1 1 220px" }}>
-          <input
-            name="phone"
-            type="tel"
-            required
-            placeholder="e.g. 08012345678"
-          />
-        </div>
-        <button type="submit" className={styles.primaryBtn}>
-          Save Number
-        </button>
-      </form>
-    </div>
-  </section>
-)}
-
-          </div>
-        )}
-      </section>
+        </section>
+      )}
     </>
   );
 }

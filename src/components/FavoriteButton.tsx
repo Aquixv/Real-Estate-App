@@ -8,43 +8,47 @@ import styles from "./FavoriteButton.module.css";
 interface FavoriteButtonProps {
   propertyId: string;
   initialSaved: boolean;
+  onToggle?: (propertyId: string, nextSaved: boolean) => void;
 }
 
 export default function FavoriteButton({
   propertyId,
   initialSaved,
+  onToggle,
 }: FavoriteButtonProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [saved, setSaved] = useState(initialSaved);
 
-  // Keeps the heart in sync if the parent passes an updated prop after navigation
   useEffect(() => {
     setSaved(initialSaved);
   }, [initialSaved]);
 
   const handleClick = (e: React.MouseEvent) => {
-    // Prevents clicking the heart from opening the property link
     e.preventDefault();
     e.stopPropagation();
 
     if (isPending) return;
 
     const previousSaved = saved;
-    setSaved(!previousSaved);
+    const nextSaved = !previousSaved;
+    setSaved(nextSaved);
+    onToggle?.(propertyId, nextSaved);
 
     startTransition(async () => {
       try {
         const result = await toggleSaveProperty(propertyId);
         if (result.requiresAuth) {
           setSaved(previousSaved);
+          onToggle?.(propertyId, previousSaved);
           router.push("/sign-in");
           return;
         }
         setSaved(result.saved);
+        onToggle?.(propertyId, result.saved);
       } catch {
-        // Revert if the server request fails
         setSaved(previousSaved);
+        onToggle?.(propertyId, previousSaved);
       }
     });
   };
