@@ -8,8 +8,8 @@ import ConfirmDeleteButton from "@/components/DeleteButton";
 import PropertyCardMedia from "@/components/PropertyCardMedia";
 import { getCurrentUser } from "@/lib/current-user";
 import SavedPropertiesSection from "./SavedPropertiesSection";
-
-export const LocationIcon = () => (
+import ProfileAvatarForm from "./ProfileAvatarForm";
+const LocationIcon = () => (
   <svg
     width="14"
     height="14"
@@ -51,29 +51,33 @@ async function DashboardContent() {
   return (
     <>
       <header className={styles.header}>
-        <div>
-          <span className={styles.roleBadge}>{user.role}</span>
-          <h1 className={styles.title}>Welcome, {user.name}</h1>
-          <p className={styles.subtitle}>{user.email}</p>
-        </div>
+  <div className={styles.profileIdentity}>
+    <ProfileAvatarForm initialImage={user.image} name={user.name} />
+    <div>
+      <span className={styles.roleBadge}>{user.role}</span>
+      <h1 className={styles.title}>Welcome, {user.name}</h1>
+      <p className={styles.subtitle}>{user.email}</p>
+    </div>
+  </div>
 
-        <div className={styles.headerActions}>
-          {user.role === "ADMIN" && (
-            <Link href="/admin" className={styles.secondaryBtn} style={{ marginTop: 0 }}>
-              Admin Panel
-            </Link>
-          )}
-          {isAgent ? (
-            <Link href="/dashboard/new" className={styles.primaryBtn}>
-              Post a Property
-            </Link>
-          ) : (
-            <Link href="/become-agent" className={styles.primaryBtn}>
-              Become an Agent
-            </Link>
-          )}
-        </div>
-      </header>
+  <div className={styles.headerActions}>
+    {user.role === "ADMIN" && (
+      <Link href="/admin" className={styles.secondaryBtn} style={{ marginTop: 0 }}>
+        Admin Panel
+      </Link>
+    )}
+    {isAgent ? (
+      <Link href="/dashboard/new" className={styles.primaryBtn}>
+        Post a Property
+      </Link>
+    ) : (
+      <Link href="/become-agent" className={styles.primaryBtn}>
+        Become an Agent
+      </Link>
+    )}
+  </div>
+</header>
+
 
       {isAgent && (
         <section className={styles.section} style={{ marginBottom: "4rem" }}>

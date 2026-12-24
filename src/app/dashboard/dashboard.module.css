@@ -295,6 +295,18 @@ padding: 0.4rem 0.85rem;
   border-color: #ef4444;
   color: #ffffff;
 } */
+ .profileIdentity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .profileIdentity {
+    gap: 1rem;
+  }
+}
+
 @media (max-width: 640px) {
   .formGrid {
     grid-template-columns: 1fr;

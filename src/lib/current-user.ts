@@ -7,7 +7,15 @@ export async function getCurrentUser() {
   if (!session?.user) return null;
 
   return prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { id: true, name: true, email: true, role: true, phone: true },
-  });
+  where: { id: session.user.id },
+  select: {
+    id: true,
+    name: true,
+    email: true,
+    role: true,
+    phone: true,
+    image: true,
+  },
+});
+
 }

@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { becomeAgent } from "./actions";
 import styles from "../auth.module.css";
 import { getCurrentUser } from "@/lib/current-user";
+import AvatarField from "./AvatarField";
 
 async function BecomeAgentContent() {
   const user = await getCurrentUser();
@@ -73,6 +74,13 @@ async function BecomeAgentContent() {
 
       <form action={becomeAgent} className={styles.form}>
         <div className={styles.field}>
+{!user.image && (
+  <div className={styles.field}>
+    <AvatarField name={user.name} inputName="image" />
+  </div>
+)}
+
+
           <label htmlFor="agencyName">Agent or Agency Name</label>
           <input
             id="agencyName"
@@ -96,7 +104,7 @@ async function BecomeAgentContent() {
         </div>
 
         <button type="submit" className={styles.submitBtn}>
-          Activate Agent Account
+           Submit Request
         </button>
       </form>
     </div>

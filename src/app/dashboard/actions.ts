@@ -125,3 +125,23 @@ export async function savePhoneNumber(formData: FormData) {
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/new");
 }
+export async function updateProfileImage(imageUrl: string | null) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/sign-in");
+
+  if (imageUrl !== null) {
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+    const expectedPrefix = `https://res.cloudinary.com/${cloudName}/`;
+    if (!cloudName || !imageUrl.startsWith(expectedPrefix)) {
+      throw new Error("Invalid profile image URL.");
+    }
+  }
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { image: imageUrl },
+  });
+
+  revalidatePath("/dashboard");
+  revalidatePath("/agent");
+}

@@ -9,12 +9,15 @@ interface ImageUploadProps {
   name?: string;
   defaultValue?: string;
   label?: string;
+  purpose?: "property" | "avatar";
 }
+
 
 export default function ImageUpload({
   name = "image",
   defaultValue = "",
   label = "Upload image",
+  purpose = "property"
 }: ImageUploadProps) {
   const [imageUrl, setImageUrl] = useState(defaultValue);
   const [uploading, setUploading] = useState(false);
@@ -41,8 +44,11 @@ export default function ImageUpload({
 
     try {
       const signRes = await fetch("/api/cloudinary/sign", {
-        method: "POST",
-      });
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ purpose }),
+});
+
 
       if (!signRes.ok) {
         const errData = await signRes.json().catch(() => ({}));
