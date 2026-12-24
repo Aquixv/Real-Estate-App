@@ -7,6 +7,7 @@ import { createProperty } from "../actions";
 import styles from "../dashboard.module.css";
 import CustomSelect from "@/components/CustomSelect";
 import { getCurrentUser } from "@/lib/current-user";
+import ImageUpload from "@/components/ImageUpload";
 const STATES = ["Lagos", "Abuja", "Rivers", "Oyo", "Ogun", "Enugu"];
 
 async function NewPropertyForm() {
@@ -66,6 +67,7 @@ async function NewPropertyForm() {
               name="price"
               type="number"
               min="100000"
+              max="2000000000"
               required
               placeholder="e.g. 85000000"
             />
@@ -148,13 +150,11 @@ async function NewPropertyForm() {
           </div>
 
           <div className={`${styles.field} ${styles.fullWidth}`}>
-            <label htmlFor="image">Image URL (Unsplash)</label>
-            <input
-              id="image"
-              name="image"
-              type="url"
-              placeholder="https://images.unsplash.com/photo-..."
-            />
+            <div className={styles.field}>
+  <label>Property Photo *</label>
+  <ImageUpload name="image" label="Click to upload property photo" />
+</div>
+
           </div>
 
           <div className={`${styles.field} ${styles.fullWidth}`}>

@@ -28,14 +28,14 @@ export default function SignInPage() {
       return;
     }
 
-    router.push("/");
+    router.push("/dashboard");
     router.refresh();
   };
     const handleGoogleSignIn = async () => {
   setError("");
   await signIn.social({
     provider: "google",
-    callbackURL: "/",
+    callbackURL: "/dashboard",
   });
 };
   return (

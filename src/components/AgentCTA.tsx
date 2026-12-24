@@ -18,7 +18,7 @@ export default function AgentCTA() {
           <p className={styles.subtitle}>
             List your properties with us and put them in front of thousands of serious buyers and renters every day.
           </p>
-          <Link href="/list-property" className={styles.ctaButton}>
+          <Link href="/become-agent" className={styles.ctaButton}>
             List your property
           </Link>
         </div>

@@ -30,14 +30,21 @@ export async function createProperty(formData: FormData) {
   const category = formData.get("category") as string;
   const state = formData.get("state") as string;
   const area = (formData.get("area") as string)?.trim();
-  const image =
-    (formData.get("image") as string)?.trim() ||
-    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=60";
+ const image = (formData.get("image") as string)?.trim() || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=60";;
+if (!image) {
+  throw new Error("Please upload a property photo.");
+}
 
   if (!title || !description || !price || !area) {
     throw new Error("Please fill in all required fields.");
   }
+  const MAX_INT32_PRICE = 2_000_000_000;
 
+if (!Number.isInteger(price) || price <= 0 || price > MAX_INT32_PRICE) {
+  throw new Error(
+    `Price must be a whole number between ₦1 and ₦${MAX_INT32_PRICE.toLocaleString()}.`
+  );
+}
   await prisma.property.create({
     data: {
       title,
