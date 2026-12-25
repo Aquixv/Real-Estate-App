@@ -72,7 +72,7 @@ export default function SignInPage() {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-
+          <Link className={styles.forgotpassword} href="/forgot-password">Forgot password?</Link>
           <button type="submit" disabled={loading} className={styles.submitBtn}>
             {loading ? "Signing in..." : "Sign in"}
           </button>

@@ -148,3 +148,13 @@
 .googleBtn:hover {
   border-color: var(--text-primary);
 }
+
+.forgotpassword{
+text-decoration: none;
+font-size: 13px;
+color: var(--cta-btn-accent);
+text-align: right;
+}
+.forgotpassword:hover{
+  color:grey;
+}

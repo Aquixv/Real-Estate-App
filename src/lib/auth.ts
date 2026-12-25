@@ -7,8 +7,12 @@ export const auth = betterAuth({
     provider: "postgresql",
   }),
   emailAndPassword: {
-    enabled: true,
+  enabled: true,
+  async sendResetPassword({ user, url }) {
+    console.log(`\n[Password Reset] ${user.email}\n${url}\n`);
   },
+},
+
   session: {
     expiresIn: 60 * 60 * 24,
     updateAge: 60 * 60 * 6,
