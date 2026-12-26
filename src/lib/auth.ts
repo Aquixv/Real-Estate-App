@@ -19,6 +19,9 @@ export const auth = betterAuth({
   emailAndPassword: {
   enabled: true,
   async sendResetPassword({ user, url }) {
+    if (process.env.NODE_ENV === "development") {
+  console.log(`\n[Password Reset] ${user.email}\n${url}\n`);
+}
   await transporter.sendMail({
     from: `"WeHouse" <${process.env.SMTP_USER}>`,
     to: user.email,
