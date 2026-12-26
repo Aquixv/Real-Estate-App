@@ -4,7 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-
+import PasswordInput from "@/components/PasswordInput";
 const labelStyle: React.CSSProperties = {
   fontSize: "0.85rem",
   fontWeight: 600,
@@ -199,17 +199,16 @@ function ResetPasswordForm() {
           <label htmlFor="password" style={labelStyle}>
             New password
           </label>
-          <input
-            id="password"
-            type="password"
-            minLength={8}
-            required
-            autoComplete="new-password"
-            placeholder="Enter new password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={inputStyle}
-          />
+          <PasswordInput
+  id="password"
+  minLength={8}
+  required
+  autoComplete="new-password"
+  placeholder="Enter new password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  style={inputStyle}
+/>
         </div>
 
         <div
@@ -222,17 +221,16 @@ function ResetPasswordForm() {
           <label htmlFor="confirmPassword" style={labelStyle}>
             Confirm password
           </label>
-          <input
-            id="confirmPassword"
-            type="password"
-            minLength={8}
-            required
-            autoComplete="new-password"
-            placeholder="Re-enter new password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            style={inputStyle}
-          />
+          <PasswordInput
+ id="confirmPassword"
+  minLength={8}
+  required
+  autoComplete="new-password"
+  placeholder="Confirm password"
+  value={confirmPassword}
+  onChange={(e) => setConfirmPassword(e.target.value)}
+  style={inputStyle}
+/>
         </div>
 
         {error && (

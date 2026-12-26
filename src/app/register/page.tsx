@@ -6,7 +6,7 @@ import Link from "next/link";
 import { signUp } from "@/lib/auth-client";
 import { signIn } from "@/lib/auth-client";
 import styles from "../auth.module.css";
-
+import PasswordInput from "@/components/PasswordInput";
 export default function RegisterPage() {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -61,7 +61,7 @@ export default function RegisterPage() {
               id="name"
               type="text"
               required
-              placeholder="e.g. Tunde Bakare"
+              placeholder="Tunde Ednut"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -81,15 +81,16 @@ export default function RegisterPage() {
 
           <div className={styles.field}>
             <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              required
-              minLength={8}
-              placeholder="At least 8 characters"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <PasswordInput
+  id="password"
+  minLength={8}
+  required
+  autoComplete="new-password"
+  placeholder="Enter new password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+/>
+
           </div>
 
           <button type="submit" disabled={loading} className={styles.submitBtn}>

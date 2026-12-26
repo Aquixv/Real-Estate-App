@@ -96,8 +96,8 @@ export default function ForgotPasswordPage() {
                 lineHeight: 1.5,
               }}
             >
-              If an account exists for <strong>{email}</strong>, a reset link
-              has been sent. (In local dev, check your terminal.)
+            A reset link has been sent.<br/>
+            If nothing arrives within a few minutes, check your spam folder or double-check the spelling.
             </p>
             <Link
               href="/sign-in"

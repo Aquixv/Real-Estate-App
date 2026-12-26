@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { signIn } from "@/lib/auth-client";
 import styles from "../auth.module.css";
-
+import PasswordInput from "@/components/PasswordInput";
 export default function SignInPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -63,14 +63,16 @@ export default function SignInPage() {
 
           <div className={styles.field}>
             <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              required
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <PasswordInput
+  id="password"
+  minLength={8}
+  required
+  autoComplete="new-password"
+  placeholder="Enter new password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+/>
+
           </div>
           <Link className={styles.forgotpassword} href="/forgot-password">Forgot password?</Link>
           <button type="submit" disabled={loading} className={styles.submitBtn}>

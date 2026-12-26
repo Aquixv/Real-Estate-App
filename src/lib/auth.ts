@@ -18,6 +18,7 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
   enabled: true,
+  resetPasswordTokenExpiresIn: 15 * 60, //Resets in 15 minutes now
   async sendResetPassword({ user, url }) {
     if (process.env.NODE_ENV === "development") {
   console.log(`\n[Password Reset] ${user.email}\n${url}\n`);
@@ -75,6 +76,10 @@ export const auth = betterAuth({
               </p>
 
               <!-- Fallback link -->
+              <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 0 0 16px;" />
+              <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #9ca3af;">
+              Link expires in 15 minutes.
+              </p>
             </td>
           </tr>
         </table>
