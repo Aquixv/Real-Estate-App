@@ -29,11 +29,11 @@ async function BecomeAgentContent() {
           </p>
         </div>
         <Link
-          href="/properties"
+          href="/dashboard"
           className={styles.submitBtn}
           style={{ display: "block", textAlign: "center", textDecoration: "none" }}
         >
-          Browse Properties
+          Dashboard
         </Link>
       </div>
     );
