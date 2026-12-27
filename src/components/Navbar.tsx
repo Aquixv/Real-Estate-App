@@ -33,19 +33,18 @@ const NAV_DROPDOWNS = [
     viewAll: { label: 'View all properties for rent', href: '/properties?category=For+Rent' },
   },
   {
-    id: 'services',
-    label: 'Services',
+    id: 'agents',
+    label: 'Agents',
     items: [
       { label: 'Estate Agents', href: '/agent' },
       { label: 'Become An Agent', href: '/become-agent' },
     ],
   },
   {
-    id: 'requests',
-    label: 'Requests',
+    id: 'sell',
+    label: 'Sell',
     items: [
-      { label: 'Post a request', href: '/requests/post' },
-      { label: 'View property requests', href: '/requests/view' },
+      { label: 'List Property for Sale', href: '/dashboard/new' },
     ],
   },
 ];

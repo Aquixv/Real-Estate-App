@@ -35,7 +35,7 @@ const year = await getCachedYear()
 
         {/* Column 3: Explore */}
         <div className={styles.linkColumn}>
-          <h4 className={styles.heading}>Explore</h4>
+          <h4 className={styles.heading}>Agents</h4>
           <ul className={styles.list}>
             <li><Link href="/agent">Estate agents</Link></li>
             <li><Link href="/become-agent">Become an Agent</Link></li>
