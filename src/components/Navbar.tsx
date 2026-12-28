@@ -57,7 +57,13 @@ function BrandLogo() {
     </span>
   );
 }
-
+function NotBrandLogo() {
+  return (
+    <span className={styles.logoPlaceholder}>
+      <img className={styles.fakelogo} src="/images/Logo.png" alt="Logo" />
+    </span>
+  );
+}
 interface AuthControlsProps {
   userName?: string | null;
   isPending: boolean;
@@ -235,7 +241,7 @@ export default function Navbar() {
 
         <div className={`${styles.menuContainer} ${isOpen ? styles.sidebarOpen : ''}`}>
           <div className={styles.sidebarHeader}>
-            <BrandLogo />
+            <NotBrandLogo/>
             <button
               type="button"
               className={styles.closeButton}
