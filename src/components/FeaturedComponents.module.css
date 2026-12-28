@@ -217,7 +217,6 @@
   }
   
   .card {
-    flex: 0 0 85%;
-    width:280px ; /* Shows 1 card + a peek of the next one */
+    flex: 0 0 85%; /* Shows 1 card + a peek of the next one */
   }
 }

@@ -279,13 +279,13 @@
     transform: none;
   }
 .logo {
-  text-decoration: none;
-  flex: 1; 
-  display: flex;
-  align-items: center;
-  height: auto;
-  /* width: 14vw; */
-  max-width: 100%;
+display: block;
+  height: 44px;          /* Pick the readable visual height you want */
+  width: auto;           /* Automatically matches natural aspect ratio */
+  max-width: 100%;       /* Prevents overflowing narrow screens */
+  object-fit: contain;   /* Stops stretching if max-width clamps the box */
+  object-position: left;
+    text-decoration: none;
 }
   /* The Sliding Drawer */
   .menuContainer {
