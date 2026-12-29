@@ -284,7 +284,7 @@ display: block;
     text-decoration: none;
 }
   /* The Sliding Drawer */
-  .menuContainer{
+  .menuContainer {
   position: fixed;
   top: 0;
   right: 0;
@@ -293,7 +293,7 @@ display: block;
   overflow-y: auto;
   overscroll-behavior: contain;
   z-index: 100;
-}
+  }
   .sidebarOpen {
     transform: translateX(0);
   }
