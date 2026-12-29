@@ -210,7 +210,12 @@ export default function Navbar() {
   const toggleMobileDropdown = (id: string) => {
     setActiveMobileDropdown((prev) => (prev === id ? null : id));
   };
-
+useEffect(() => {
+  document.body.style.overflow = isOpen ? "hidden" : "";
+  return () => {
+    document.body.style.overflow = "";
+  };
+}, [isOpen]);
   const handleSignOut = async () => {
     await signOut();
     closeMenu();
