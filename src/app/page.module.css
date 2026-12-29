@@ -16,13 +16,14 @@
 /* --- SECTION 1: DARK HERO --- */
 .darkHero {
   position: relative;
-  height: 100vh;
+  min-height: 100svh; /* Fills desktop/mobile screen, grows if content is taller */
+  height: auto;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Creates the dark tint over the image */
-  background-color: rgba(20, 25, 30, 0.75); 
+  padding: 5rem 0;
+  background-color: rgba(20, 25, 30, 0.75);
 }
 
 .darkHeroBg {
@@ -36,6 +37,7 @@
   align-items: center;
   text-align: center;
   color: var(--bg-card);
+  width: 100%;
   padding: 0 2rem;
   z-index: 1;
 }
@@ -483,4 +485,24 @@ font-family: var(--font-playfair), Georgia, serif;
     gap: 1.5rem;
     text-align: center;
   }
+  @media (max-width: 768px) {
+  .darkHero {
+    min-height: 0; /* Lets content dictate height instead of clipping */
+    padding: 3rem 1rem 2.5rem;
+  }
+
+  .heroContent {
+    padding: 0;
+  }
+
+  .darkHeadline {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .darkSubtext {
+    font-size: 0.98rem;
+    margin-bottom: 1.75rem;
+  }
+}
 }
