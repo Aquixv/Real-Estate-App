@@ -215,12 +215,12 @@
   }
 
   .card {
-    flex: 0 0 85%;
+    flex: 0 0 95%;
     min-width: 0; /* Lets 85% actually apply instead of locking at 320px */
   }
 }
 @media (max-width: 600px) {
   .section {
-    padding: 2.5rem 1rem 1.5rem;
+    padding: 2.5rem 1rem 3.5rem;
   }
 }
