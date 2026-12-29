@@ -262,13 +262,10 @@
 }
   /* Dark Overlay */
   .overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.45);
-    z-index: 998;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+     position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 90;
   }
   .overlayOpen {
     opacity: 1;
@@ -287,24 +284,16 @@ display: block;
     text-decoration: none;
 }
   /* The Sliding Drawer */
-  .menuContainer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 85%;
-    max-width: 320px;
-    height: 100vh;
-    background-color: var(--bg-card);
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 1.5rem;
-    z-index: 999;
-    transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: -5px 0 25px rgba(0,0,0,0.1);
-    overflow-y: auto;
-  }
+  .menuContainer{
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(85vw, 340px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 100;
+}
   .sidebarOpen {
     transform: translateX(0);
   }
