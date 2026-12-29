@@ -285,24 +285,25 @@
 
   /* The Sliding Drawer */
   .menuContainer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 85%;
-    max-width: 320px;
-    height: 100dvh;
-    background-color: var(--bg-card);
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 1.5rem;
-    z-index: 999;
-    transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
-    overflow-y: auto;
-  }
+  position: fixed;
+  inset: 0 0 0 auto; /* Sets top: 0, right: 0, bottom: 0, left: auto */
+  width: 85%;
+  max-width: 320px;
+  height: 100vh;
+  height: 100dvh; /* Modern browsers override 100vh if supported */
+  background-color: var(--bg-card);
+  display: flex; /* Make sure display: flex is explicitly declared */
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 1.5rem;
+  z-index: 9999;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
 
   .dropdown:hover .dropdownContent {
     transform: none;
