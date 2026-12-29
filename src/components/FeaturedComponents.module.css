@@ -1,7 +1,7 @@
 .section {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0rem 2rem;
+  padding: 4rem 2rem 2.5rem;
 }
 
 .header {
@@ -60,11 +60,9 @@
   gap: 1.5rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-bottom: 2rem; /* Room for scroll/shadow */
-  
-  /* Hide scrollbar for a cleaner look */
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE/Edge */
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .carousel::-webkit-scrollbar {
@@ -215,8 +213,14 @@
     align-items: flex-start;
     gap: 1.5rem;
   }
-  
+
   .card {
-    flex: 0 0 85%; /* Shows 1 card + a peek of the next one */
+    flex: 0 0 85%;
+    min-width: 0; /* Lets 85% actually apply instead of locking at 320px */
+  }
+}
+@media (max-width: 600px) {
+  .section {
+    padding: 2.5rem 1rem 1.5rem;
   }
 }
